@@ -1,0 +1,24 @@
+# Arquitetura e direção de interface — Atelier Marcenaria
+
+## Arquitectura
+
+Site multipágina estático, sem framework ou backend. Páginas HTML em `index.html` e `paginas/`, estilos partilhados em `css/styles.css` e comportamento progressivamente melhorado em JavaScript vanilla dentro de `js/`. Os ficheiros de imagem continuam locais em `img/`. O WhatsApp é a única saída externa de contacto do configurador; o site não recolhe nem armazena contactos.
+
+O servidor de desenvolvimento serve os ficheiros estáticos em `0.0.0.0:3000`. Os caminhos das páginas são publicados em `public/manus-routes.json`.
+
+## Direcção de interface
+
+- **Movimento:** editorial contemporâneo de marcenaria sob medida, com modo nocturno por defeito. Preservar fotografias, Cormorant Garamond, Inter e acentos minerais/dourados; madeira e luz quente contrastam com fundos de carvão.
+- **Princípios:** mostrar caminhos essenciais e autorais sem hierarquizar a pessoa; escolhas fáceis de explorar; investimento explicado com honestidade; navegação acessível a teclado, toque e movimento reduzido.
+- **Cores:** carvão e superfícies escuras como base; texto marfim de alto contraste; dourado para acentos, nunca como único indicador de estado.
+- **Layout:** homepage em narrativa de rolagem livre, com CTA por prioridade, atalhos por ambiente e portfólio alternado para criar cadência. Páginas internas com imagem e informação em dois painéis no desktop e disposição vertical em ecrãs estreitos.
+- **Elementos de assinatura:** títulos editoriais de serifa; etiquetas pequenas em caixa alta; fotografia ampla; swatches; cartões Essencial/Autoral com o ponto de partida preservado no briefing.
+- **Interacção:** controlos manuais e previsíveis. Sem scroll-jacking, autoplay ininterrupto ou informação dependente apenas de hover.
+- **Movimento:** entradas subtis nas secções, respeitando `prefers-reduced-motion`. Scroll normal continua livre.
+- **Tipografia:** Cormorant Garamond para títulos e marca; Inter para navegação, campos e texto corrente.
+- **Posicionamento:** marcenaria sob medida para diferentes níveis de investimento — do funcional e mais acessível ao autoral e de maior investimento — sem tabelas ou promessas de preço antes de avaliar o escopo.
+- **Tom de voz:** directo, cuidado e específico. Exemplos: “Escolha o ambiente e a linguagem que procura.” “O atelier confirma o investimento depois de analisar o escopo.”
+
+## Limites do conteúdo
+
+Não inventar morada, clientes, testemunhos, fotografias de obras concluídas, prazos, preços, garantias ou capacidade de produção. Identificar o portfólio como inspiração quando não houver proveniência confirmada. O contacto comercial confirmado pelo proprietário é +55 61 99860-5511.
