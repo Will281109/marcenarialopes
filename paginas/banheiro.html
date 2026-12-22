@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banheiro — Atelier Marcenaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --stone: #ece7de;
+      --dark: #161513;
+      --dark-elevated: #201e1b;
+      --ink: #1b1a17;
+      --muted: #66625b;
+      --line: rgba(27, 26, 23, 0.14);
+      --line-dark: rgba(246, 244, 239, 0.16);
+      --gold: #b89863;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    .container { width: min(1180px, 92vw); margin: 0 auto; }
+
+    /* HEADER */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(246, 244, 239, 0.9);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      letter-spacing: 0.14em;
+    }
+    .brand span { font-weight: 400; color: var(--muted); }
+
+    .nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+    }
+    .nav__cta {
+      padding: 10px 18px;
+      border: 1px solid var(--ink);
+      transition: 0.25s ease;
+    }
+    .nav__cta:hover { background: var(--ink); color: var(--bg); }
+
+    .section { padding: 72px 0 104px; }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .eyebrow--gold { color: var(--gold); }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.1;
+      margin: 0;
+    }
+    h1 { font-size: clamp(2.4rem, 4.8vw, 4rem); }
+    h2 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); }
+    h3 { font-size: 1.35rem; }
+
+    .room-subtitle { max-width: 62ch; color: var(--muted); margin: 12px 0 36px; }
+
+    /* SELETOR DE ESTILOS */
+    .style-selector {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .style-pill {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 18px 20px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: 0.25s ease;
+    }
+    .style-pill span { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--muted); }
+    .style-pill strong { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; }
+    .style-pill.is-active {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: var(--bg);
+    }
+    .style-pill.is-active span { color: var(--gold); }
+
+    /* RESUMO DO ESTILO */
+    .style-overview {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      padding: 28px 32px;
+      background: var(--stone);
+      border: 1px solid var(--line);
+      margin-bottom: 36px;
+    }
+    .style-overview__main p:last-child { margin: 10px 0 0; color: var(--muted); }
+
+    .style-qualities {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      align-content: center;
+    }
+    .style-qualities li {
+      padding-left: 16px;
+      border-left: 2px solid var(--gold);
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    /* CARROSSEL + INSPEÇÃO */
+    .studio-stage {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .carousel__viewport {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--dark);
+      overflow: hidden;
+    }
+
+    .carousel__caption {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(22, 21, 19, 0.86);
+      color: var(--bg);
+      backdrop-filter: blur(8px);
+    }
+    .carousel__caption span { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--gold); flex-shrink: 0; }
+    .carousel__caption strong { font-weight: 400; font-size: 0.9rem; }
+
+    .carousel__btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(246, 244, 239, 0.45);
+      background: rgba(22, 21, 19, 0.7);
+      color: var(--bg);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+    .carousel__btn--prev { left: 14px; }
+    .carousel__btn--next { right: 14px; }
+
+    .carousel__dots { display: flex; gap: 8px; margin-top: 14px; }
+    .carousel-dot {
+      flex: 1;
+      height: 3px;
+      border: 0;
+      background: var(--line);
+      cursor: pointer;
+      padding: 0;
+    }
+    .carousel-dot.is-active { background: var(--dark); }
+
+    .tone-inspector {
+      border: 1px solid var(--line);
+      background: #fbfaf7;
+      padding: 24px;
+      display: grid;
+      gap: 20px;
+    }
+    .tone-inspector__head h3 { margin-top: 4px; }
+
+    .tone-list { display: grid; gap: 8px; }
+    .tone-item {
+      display: grid;
+      grid-template-columns: 16px 28px 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+    .tone-item.is-active { border-color: var(--dark); background: var(--stone); font-weight: 500; }
+    .tone-swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.2); }
+    .tone-item__num { font-size: 0.76rem; color: var(--muted); }
+
+    .tone-detail {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 12px;
+    }
+    .tone-detail__badge { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); }
+    .tone-detail h4 { font-size: 1.4rem; }
+
+    .spec-grid { display: grid; gap: 10px; font-size: 0.9rem; }
+    .spec-box {
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .spec-box strong {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .spec-box p { margin: 0; color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid var(--dark);
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .btn--primary { background: var(--dark); color: var(--bg); }
+    .btn--full { width: 100%; }
+
+    .img-fallback {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #8a4b2b;
+      display: none;
+    }
+    .img-fallback.is-visible { display: block; }
+
+    @media (max-width: 960px) {
+      .style-selector,
+      .style-overview,
+      .studio-stage { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="../index.html" class="brand">ATELIER <span>MARCENARIA</span></a>
+      <nav class="nav" id="siteNav" aria-label="Navegação">
+        <a href="../index.html#projetos">Cômodos</a>
+        <a href="../index.html#materioteca">Materioteca</a>
+        <a href="../index.html#orcamento" class="nav__cta">Monte seu Orçamento</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="Abrir menu"><span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <a href="../index.html#projetos" class="back-link">← Voltar para todos os cômodos</a>
+      <p class="eyebrow">Curadoria por Estilo &amp; Acabamento</p>
+      <h1>Banheiro</h1>
+      <p class="room-subtitle">
+        Escolha um modelo em MDF resistente à umidade (Ultra / Hidrófugo) e navegue pelos 5 tons no carrossel interativo.
+      </p>
+
+      <div class="style-selector" role="group" aria-label="Estilos de banheiro">
+        <button type="button" class="style-pill is-active" data-style="texturizado" aria-pressed="true">
+          <span>01</span>
+          <strong>Banheiro Texturizado</strong>
+        </button>
+        <button type="button" class="style-pill" data-style="contemporaneo" aria-pressed="false">
+          <span>02</span>
+          <strong>Contemporâneo / Spa</strong>
+        </button>
+      </div>
+
+      <section class="style-overview" aria-live="polite">
+        <div class="style-overview__main">
+          <p class="eyebrow eyebrow--gold">Modelo selecionado</p>
+          <h2 id="styleTitle">Banheiro Texturizado</h2>
+          <p id="styleSummary"></p>
+        </div>
+        <ul class="style-qualities" id="styleQualities"></ul>
+      </section>
+
+      <section class="studio-stage">
+        <div class="carousel" aria-label="Carrossel de tons do banheiro">
+          <div class="carousel__viewport">
+            <img id="carouselImg" src="../img/Banheirotexturizado (1).jpg" alt="imagem 1" />
+            <div class="carousel__caption">
+              <span id="carouselCounter">01 / 05</span>
+              <strong id="carouselToneName">Freijó Natural / Carvalho Mel (O Clássico Acolhedor)</strong>
+            </div>
+            <button type="button" class="carousel__btn carousel__btn--prev" id="prevSlide" aria-label="Tom anterior">‹</button>
+            <button type="button" class="carousel__btn carousel__btn--next" id="nextSlide" aria-label="Próximo tom">›</button>
+          </div>
+          <div class="carousel__dots" id="carouselDots" aria-label="Indicadores do carrossel"></div>
+          <p class="img-fallback" id="imgFallback"></p>
+        </div>
+
+        <aside class="tone-inspector">
+          <div class="tone-inspector__head">
+            <p class="eyebrow">5 tons de referência</p>
+            <h3>Clique para inspecionar</h3>
+          </div>
+
+          <div class="tone-list" id="toneList"></div>
+
+          <div class="tone-detail">
+            <span class="tone-detail__badge" id="activeToneTag">Tom 01</span>
+            <h4 id="activeToneTitle">Freijó Natural / Carvalho Mel (O Clássico Acolhedor)</h4>
+
+            <div class="spec-grid">
+              <div class="spec-box">
+                <strong id="specLabel1">Por que funciona</strong>
+                <p id="activeWhy"></p>
+              </div>
+              <div class="spec-box" id="specBox2">
+                <strong id="specLabel2">Onde aplicar</strong>
+                <p id="activeWhere"></p>
+              </div>
+              <div class="spec-box">
+                <strong id="specLabel3">Combinação ideal</strong>
+                <p id="activePairing"></p>
+              </div>
+              <div class="spec-box">
+                <strong>Referências de mercado</strong>
+                <p id="activeRefs"></p>
+              </div>
+            </div>
+
+            <a id="quoteFromRoom" href="../index.html#orcamento" class="btn btn--primary btn--full">
+              Levar este estilo e tom ao orçamento
+            </a>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/site.js" defer></script>
+  <script>
+    (function () {
+      const BANHEIRO_ESTILOS = {
+        texturizado: {
+          nome: "Banheiro Texturizado",
+          resumo:
+            "Com frentes ripadas, frisadas, caneladas ou com tramas em relevo, o jogo natural de luz e sombra nos sulcos valoriza o desenho sem carregar o ambiente e ajuda a disfarçar marcas d'água e toques do dia a dia.",
+          qualidades: [
+            "Relevo em ripas, frisos ou canelados",
+            "Disfarce de marcas d'água e toques diários",
+            "Linha resistente à umidade (Ultra / Hidrófugo)",
+          ],
+          labels: ["Por que funciona", "Onde aplicar", "Combinação ideal"],
+          tons: [
+            {
+              titulo: "Freijó Natural / Carvalho Mel (O Clássico Acolhedor)",
+              swatch: "#b68e61",
+              img: "../img/Banheirotexturizado (1).jpg",
+              why: "É o campeão absoluto para ripados e frisos. Os veios sutis da madeira dourada/amendoada ganham profundidade com a sombra criada entre as ripas, trazendo calor imediato ao banheiro sem escurecer o espaço.",
+              where: "",
+              pairing: "Bancada branca ou bege-claro (quartzo ou porcelanato), revestimentos neutros e metais em preto fosco ou dourado escovado.",
+              refs: "Freijó Puro (Guararapes R.U.), Carvalho Hanover (Duratex Ultra) ou Carvalho Americano (Arauco Hidrófugo).",
+            },
+            {
+              titulo: "Fendi / Taupe Acinzentado (Sofisticação Contemporânea)",
+              swatch: "#9c8d7e",
+              img: "../img/Banheirotexturizado (2).jpg",
+              why: "Quando aplicado em frentes frisadas ou caneladas (estilo fluted), esse tom intermediário entre o bege e o cinza cria um visual arquitetônico limpíssimo. A cor neutra faz com que o destaque seja exclusivamente a geometria da textura, sem contrastes agressivos.",
+              where: "",
+              pairing: "Cuba esculpida em pedra clara ou cinza-claro, espelhos com iluminação indireta (3000K) e metais em níquel escovado ou champagne.",
+              refs: "Gianduia (Duratex Ultra), Kashmir (Arauco Hidrófugo) ou Nude (Guararapes R.U.).",
+            },
+            {
+              titulo: "Verde Sálvia / Musgo Acinzentado (Personalidade Orgânica)",
+              swatch: "#7e8e82",
+              img: "../img/Banheirotexturizado (3).jpg",
+              why: "Cores orgânicas fechadas e foscas aplicadas em MDF texturizado (como frisos finos ou ripado estreito) transformam o gabinete na peça central do banheiro com muita elegância. O relevo suaviza a cor e cria nuances diferentes conforme a incidência da luz.",
+              where: "",
+              pairing: "Bancadas em mármore claro/Calacatta, pisos em porcelanato que imita pedra ou cimento claro, e metais em latão/ouro velho ou preto fosco.",
+              refs: "Alecrim (Guararapes R.U.) ou Sálvia (Duratex Ultra).",
+            },
+            {
+              titulo: "Off-White / Areia Texturizado (Leveza e Amplitude)",
+              swatch: "#e5ddd0",
+              img: "../img/Banheirotexturizado (4).jpg",
+              why: "Ideal para banheiros menores ou lavabos onde se deseja a riqueza tátil do ripado/frisado sem perder a sensação de amplitude. O relevo evita que o móvel claro pareça 'chapado' ou sem graça, adicionando elegância discreta.",
+              where: "",
+              pairing: "Revestimentos texturizados suaves (como tijolinhos claros ou porcelanato acetinado), bancadas em quartzo branco ou travertino e metais cromados ou escovados.",
+              refs: "Areia (Duratex Ultra), Branco Supremo (Guararapes R.U.) ou Nórdico (Arauco Hidrófugo).",
+            },
+            {
+              titulo: "Nogueira / Madeira Amendoada Média (Contraste Arquitetônico)",
+              swatch: "#634735",
+              img: "../img/Banheirotexturizado (5).jpg",
+              why: "Um tom amadeirado um pouco mais encorpado que o freijó, perfeito para criar um visual de 'spa urbano' ou hotel boutique. Nos frisos, a profundidade da sombra fica ainda mais marcante, passando sensação de robustez e sofisticação.",
+              where: "",
+              pairing: "Paredes e piso bem claros (off-white, cinza-claro ou travertino) para equilibrar o peso visual do móvel, com iluminação focal direcionada para o gabinete.",
+              refs: "Nogueira Cadiz (Duratex Ultra), Nogueira Pecan (Arauco Hidrófugo) ou Imbuia (Guararapes R.U.).",
+            },
+          ],
+        },
+
+        contemporaneo: {
+          nome: "Banheiro Contemporâneo / Spa",
+          resumo:
+            "O foco da marcenaria em MDF é transmitir serenidade, leveza, conexão com a natureza e relaxamento — criando uma base silenciosa e fluida que valorize LED indireto, pedras, cubas esculpidas e plantas.",
+          qualidades: [
+            "Serenidade e leitura fluida de spa",
+            "Valorização de LED na espelheira e nichos",
+            "Harmonia com pedras naturais e plantas",
+          ],
+          labels: ["A sensação", "Onde aplicar", "Combinação"],
+          tons: [
+            {
+              titulo: "Greige Mineral / Areia Quente (O Neutro Reconfortante)",
+              swatch: "#c7bdb0",
+              img: "../img/BanheiroContemporâneo (1).jpg",
+              why: "É o tom de spa por excelência. Une o frescor do cinza com o acolhimento do bege, evocando seixos de rio e areia úmida. Transmite paz sem parecer frio ou hospitalar.",
+              where: "Gabinete suspenso e painel da espelheira retroiluminada.",
+              pairing: "Combina perfeitamente com cubas esculpidas em travertino, quartzo claro ou porcelanato bege-claro, metais em champagne escovado ou níquel, e plantas verdes.",
+              refs: "Gianduia ou Areia (Duratex Ultra), Kashmir (Arauco Hidrófugo), Nude (Guararapes R.U.).",
+            },
+            {
+              titulo: "Off-White Orgânico / Algodão (Luz e Amplitude Suave)",
+              swatch: "#efeae1",
+              img: "../img/BanheiroContemporâneo (2).jpg",
+              why: "Diferente de um branco puro que pode parecer gélido e clínico, o off-white com fundo levemente aquecido remete a tecidos naturais (algodão cru, linho) e cerâmicas artesanais. Amplia o ambiente e faz a luz do LED parecer mais suave e dourada.",
+              where: "Gabinete suspenso completo, prateleiras e nichos abertos com iluminação embutida.",
+              pairing: "Harmoniza com cubas de apoio em pedra branca fosca ou cerâmica mate, tampos em mármore Calacatta ou quartzo branco, e metais em ouro escovado.",
+              refs: "Branco Supremo ou Algodão (Guararapes R.U.), Nórdico (Arauco Hidrófugo), Branco Diamante (Duratex Ultra).",
+            },
+            {
+              titulo: "Verde Sálvia / Eucalipto Dessaturado (A Conexão Botânica)",
+              swatch: "#839387",
+              img: "../img/BanheiroContemporâneo (3).jpg",
+              why: "O tom herbal acinzentado remete diretamente à natureza, folhas de eucalipto e banhos terapêuticos. É uma cor relaxante que diminui o ritmo cardíaco visual, trazendo frescor orgânico ao espaço.",
+              where: "Na frente do gabinete suspenso, combinado com detalhes internos amadeirados ou em pedra, ou no fundo de nichos iluminados.",
+              pairing: "Fica deslumbrante com tampos em pedra clara, seixos naturais, metais pretos foscos (para um spa urbano) ou latão escovado (para um spa clássico).",
+              refs: "Alecrim (Guararapes R.U.), Sálvia (Duratex Ultra), Verde Floresta ou Verde Musgo em versões mate/aveludadas.",
+            },
+            {
+              titulo: "Carvalho Natural Dessaturado / Mel Suave (Calor Orgânico)",
+              swatch: "#c7ab88",
+              img: "../img/BanheiroContemporâneo (4).jpg",
+              why: "Madeira clara com veios suaves e tom levemente lavado ou amendoado, evocando saunas nórdicas e resorts de bem-estar. Traz o calor da natureza essencial para contrapor a frieza de pisos e revestimentos cerâmicos.",
+              where: "No gabinete suspenso, prateleiras flutuantes ao lado da espelheira e nicho externo.",
+              pairing: "Cubas esculpidas em concreto claro, pedra sabão, quartzo branco ou porcelanatos cinza-claros; metais em preto mate ou cobre escovado.",
+              refs: "Carvalho Natural ou Freijó Puro (Guararapes R.U.), Carvalho Americano (Arauco Hidrófugo), Carvalho Treviso (Duratex Ultra).",
+            },
+            {
+              titulo: "Cinza Bruma / Seixo Claro (A Base Mineral Contemporânea)",
+              swatch: "#b8bec0",
+              img: "../img/BanheiroContemporâneo (5).jpg",
+              why: "Um cinza claríssimo com um sutil toque azulado ou esverdeado de névoa e pedras molhadas. Proporciona um visual arquitetônico limpo, minimalista e zen, focado na pureza das linhas.",
+              where: "Gabinete suspenso monolítico, armários superiores embutidos e nichos decorativos.",
+              pairing: "Combina com granilite claro, concreto arquitetônico, cubas esculpidas em pedra cinza ou quartzo, espelhos orgânicos e iluminação indireta quente (2700K a 3000K).",
+              refs: "Cinza Sagrado (Duratex Ultra), Cinza Claro (Arauco Hidrófugo), Névoa ou Cinza Urbano (Guararapes R.U.).",
+            },
+          ],
+        },
+      };
+
+      let estiloAtual = "texturizado";
+      let indiceTom = 0;
+
+      const pills = Array.from(document.querySelectorAll(".style-pill"));
+      const styleTitleEl = document.getElementById("styleTitle");
+      const styleSummaryEl = document.getElementById("styleSummary");
+      const styleQualitiesEl = document.getElementById("styleQualities");
+
+      const specLabel1El = document.getElementById("specLabel1");
+      const specBox2El = document.getElementById("specBox2");
+      const specLabel2El = document.getElementById("specLabel2");
+      const specLabel3El = document.getElementById("specLabel3");
+
+      const carouselImgEl = document.getElementById("carouselImg");
+      const carouselCounterEl = document.getElementById("carouselCounter");
+      const carouselToneNameEl = document.getElementById("carouselToneName");
+      const carouselDotsEl = document.getElementById("carouselDots");
+      const imgFallbackEl = document.getElementById("imgFallback");
+
+      const toneListEl = document.getElementById("toneList");
+      const activeToneTagEl = document.getElementById("activeToneTag");
+      const activeToneTitleEl = document.getElementById("activeToneTitle");
+      const activeWhyEl = document.getElementById("activeWhy");
+      const activeWhereEl = document.getElementById("activeWhere");
+      const activePairingEl = document.getElementById("activePairing");
+      const activeRefsEl = document.getElementById("activeRefs");
+      const quoteFromRoomEl = document.getElementById("quoteFromRoom");
+
+      function atualizarSlide() {
+        const dados = BANHEIRO_ESTILOS[estiloAtual];
+        const tom = dados.tons[indiceTom];
+
+        imgFallbackEl.classList.remove("is-visible");
+        carouselImgEl.src = tom.img;
+        carouselImgEl.alt = `${dados.nome} — ${tom.titulo}`;
+        carouselCounterEl.textContent = "0" + (indiceTom + 1) + " / 0" + dados.tons.length;
+        carouselToneNameEl.textContent = tom.titulo;
+
+        activeToneTagEl.textContent = "Tom 0" + (indiceTom + 1);
+        activeToneTitleEl.textContent = tom.titulo;
+        activeWhyEl.textContent = tom.why;
+
+        if (tom.where) {
+          specBox2El.style.display = "";
+          activeWhereEl.textContent = tom.where;
+        } else {
+          specBox2El.style.display = "none";
+          activeWhereEl.textContent = "";
+        }
+
+        activePairingEl.textContent = tom.pairing;
+        activeRefsEl.textContent = tom.refs;
+
+        quoteFromRoomEl.href =
+          "criarorçamento.html?ambiente=Banheiros&estilo=" +
+          encodeURIComponent(dados.nome) +
+          "&tom=" +
+          encodeURIComponent(tom.titulo) +
+          "";
+
+        toneListEl.querySelectorAll(".tone-item").forEach(function (el, i) {
+          el.classList.toggle("is-active", i === indiceTom);
+          el.setAttribute("aria-pressed", String(i === indiceTom));
+        });
+        carouselDotsEl.querySelectorAll(".carousel-dot").forEach(function (el, i) {
+          el.classList.toggle("is-active", i === indiceTom);
+          el.setAttribute("aria-pressed", String(i === indiceTom));
+        });
+      }
+
+      function renderizarEstilo() {
+        const dados = BANHEIRO_ESTILOS[estiloAtual];
+        styleTitleEl.textContent = dados.nome;
+        styleSummaryEl.textContent = dados.resumo;
+
+        specLabel1El.textContent = dados.labels[0];
+        specLabel2El.textContent = dados.labels[1];
+        specLabel3El.textContent = dados.labels[2];
+
+        styleQualitiesEl.innerHTML = dados.qualidades
+          .map(function (q) { return "<li>" + q + "</li>"; })
+          .join("");
+
+        toneListEl.innerHTML = dados.tons
+          .map(function (t, i) {
+            return (
+              '<button type="button" class="tone-item ' +
+              (i === indiceTom ? "is-active" : "") +
+              '" data-index="' +
+              i +
+              '">' +
+              '<span class="tone-swatch" style="background:' + t.swatch + '"></span>' +
+              '<span class="tone-item__num">0' + (i + 1) + "</span>" +
+              '<span class="tone-item__name">' + t.titulo + "</span>" +
+              "</button>"
+            );
+          })
+          .join("");
+
+        carouselDotsEl.innerHTML = dados.tons
+          .map(function (t, i) {
+            return (
+              '<button type="button" class="carousel-dot ' +
+              (i === indiceTom ? "is-active" : "") +
+              '" data-index="' +
+              i +
+              '" aria-label="Ver ' + t.titulo + '"></button>'
+            );
+          })
+          .join("");
+
+        atualizarSlide();
+      }
+
+      carouselImgEl.addEventListener("error", function () {
+        imgFallbackEl.textContent =
+          "Imagem não encontrada em: " + carouselImgEl.getAttribute("src") + " (confira maiúsculas/acentos e extensão na pasta img).";
+        imgFallbackEl.classList.add("is-visible");
+      });
+
+      pills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          estiloAtual = pill.dataset.style;
+          indiceTom = 0;
+          pills.forEach(function (p) {
+            const ativo = p === pill;
+            p.classList.toggle("is-active", ativo);
+            p.setAttribute("aria-pressed", String(ativo));
+          });
+          renderizarEstilo();
+        });
+      });
+
+      document.getElementById("prevSlide").addEventListener("click", function () {
+        const total = BANHEIRO_ESTILOS[estiloAtual].tons.length;
+        indiceTom = (indiceTom - 1 + total) % total;
+        atualizarSlide();
+      });
+
+      document.getElementById("nextSlide").addEventListener("click", function () {
+        const total = BANHEIRO_ESTILOS[estiloAtual].tons.length;
+        indiceTom = (indiceTom + 1) % total;
+        atualizarSlide();
+      });
+
+      toneListEl.addEventListener("click", function (e) {
+        const btn = e.target.closest(".tone-item");
+        if (!btn) return;
+        indiceTom = Number(btn.dataset.index);
+        atualizarSlide();
+      });
+
+      carouselDotsEl.addEventListener("click", function (e) {
+        const btn = e.target.closest(".carousel-dot");
+        if (!btn) return;
+        indiceTom = Number(btn.dataset.index);
+        atualizarSlide();
+      });
+
+      renderizarEstilo();
+    })();
+  </script>
+</body>
+</html>

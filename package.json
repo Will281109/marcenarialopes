@@ -1,9 +1,0 @@
-{
-  "name": "lumina-marcenaria",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "dev": "python3 -m http.server 3000 --bind 0.0.0.0",
-    "check": "python3 -m json.tool public/manus-routes.json >/dev/null"
-  }
-}

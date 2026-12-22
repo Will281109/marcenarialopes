@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Office — Atelier Marcenaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --stone: #ece7de;
+      --dark: #161513;
+      --dark-elevated: #201e1b;
+      --ink: #1b1a17;
+      --muted: #66625b;
+      --line: rgba(27, 26, 23, 0.14);
+      --line-dark: rgba(246, 244, 239, 0.16);
+      --gold: #b89863;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    .container { width: min(1180px, 92vw); margin: 0 auto; }
+
+    /* HEADER */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(246, 244, 239, 0.9);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      letter-spacing: 0.14em;
+    }
+    .brand span { font-weight: 400; color: var(--muted); }
+
+    .nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+    }
+    .nav__cta {
+      padding: 10px 18px;
+      border: 1px solid var(--ink);
+      transition: 0.25s ease;
+    }
+    .nav__cta:hover { background: var(--ink); color: var(--bg); }
+
+    .section { padding: 72px 0 104px; }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .eyebrow--gold { color: var(--gold); }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.1;
+      margin: 0;
+    }
+    h1 { font-size: clamp(2.4rem, 4.8vw, 4rem); }
+    h2 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); }
+    h3 { font-size: 1.35rem; }
+
+    .room-subtitle { max-width: 62ch; color: var(--muted); margin: 12px 0 36px; }
+
+    /* SELETOR DE ESTILOS */
+    .style-selector {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .style-pill {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 18px 20px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: 0.25s ease;
+    }
+    .style-pill span { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--muted); }
+    .style-pill strong { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; }
+    .style-pill.is-active {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: var(--bg);
+    }
+    .style-pill.is-active span { color: var(--gold); }
+
+    /* RESUMO DO ESTILO */
+    .style-overview {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      padding: 28px 32px;
+      background: var(--stone);
+      border: 1px solid var(--line);
+      margin-bottom: 36px;
+    }
+    .style-overview__main p:last-child { margin: 10px 0 0; color: var(--muted); }
+
+    .style-qualities {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      align-content: center;
+    }
+    .style-qualities li {
+      padding-left: 16px;
+      border-left: 2px solid var(--gold);
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    /* CARROSSEL + INSPEÇÃO */
+    .studio-stage {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .carousel__viewport {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--dark);
+      overflow: hidden;
+    }
+
+    .carousel__caption {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(22, 21, 19, 0.86);
+      color: var(--bg);
+      backdrop-filter: blur(8px);
+    }
+    .carousel__caption span { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--gold); flex-shrink: 0; }
+    .carousel__caption strong { font-weight: 400; font-size: 0.9rem; }
+
+    .carousel__btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(246, 244, 239, 0.45);
+      background: rgba(22, 21, 19, 0.7);
+      color: var(--bg);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+    .carousel__btn--prev { left: 14px; }
+    .carousel__btn--next { right: 14px; }
+
+    .carousel__dots { display: flex; gap: 8px; margin-top: 14px; }
+    .carousel-dot {
+      flex: 1;
+      height: 3px;
+      border: 0;
+      background: var(--line);
+      cursor: pointer;
+      padding: 0;
+    }
+    .carousel-dot.is-active { background: var(--dark); }
+
+    .tone-inspector {
+      border: 1px solid var(--line);
+      background: #fbfaf7;
+      padding: 24px;
+      display: grid;
+      gap: 20px;
+    }
+    .tone-inspector__head h3 { margin-top: 4px; }
+
+    .tone-list { display: grid; gap: 8px; }
+    .tone-item {
+      display: grid;
+      grid-template-columns: 16px 28px 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+    .tone-item.is-active { border-color: var(--dark); background: var(--stone); font-weight: 500; }
+    .tone-swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.2); }
+    .tone-item__num { font-size: 0.76rem; color: var(--muted); }
+
+    .tone-detail {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 12px;
+    }
+    .tone-detail__badge { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); }
+    .tone-detail h4 { font-size: 1.4rem; }
+
+    .spec-grid { display: grid; gap: 10px; font-size: 0.9rem; }
+    .spec-box {
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .spec-box strong {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .spec-box p { margin: 0; color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid var(--dark);
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .btn--primary { background: var(--dark); color: var(--bg); }
+    .btn--full { width: 100%; }
+
+    .img-fallback {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #8a4b2b;
+      display: none;
+    }
+    .img-fallback.is-visible { display: block; }
+
+    @media (max-width: 960px) {
+      .style-selector,
+      .style-overview,
+      .studio-stage { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="../index.html" class="brand">ATELIER <span>MARCENARIA</span></a>
+      <nav class="nav" id="siteNav" aria-label="Navegação">
+        <a href="../index.html#projetos">Cômodos</a>
+        <a href="../index.html#materioteca">Materioteca</a>
+        <a href="../index.html#orcamento" class="nav__cta">Monte seu Orçamento</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="Abrir menu"><span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <a href="../index.html#projetos" class="back-link">← Voltar para todos os cômodos</a>
+      <p class="eyebrow">Curadoria por Estilo &amp; Acabamento</p>
+      <h1>Home Office</h1>
+      <p class="room-subtitle">
+        Escolha uma linguagem de trabalho e navegue pelos 5 tons de MDF fosco no carrossel interativo.
+      </p>
+
+      <div class="style-selector" role="group" aria-label="Estilos de home office">
+        <button type="button" class="style-pill is-active" data-style="minimalista" aria-pressed="true">
+          <span>01</span>
+          <strong>Minimalista</strong>
+        </button>
+        <button type="button" class="style-pill" data-style="criativo" aria-pressed="false">
+          <span>02</span>
+          <strong>Criativo</strong>
+        </button>
+      </div>
+
+      <section class="style-overview" aria-live="polite">
+        <div class="style-overview__main">
+          <p class="eyebrow eyebrow--gold">Estilo selecionado</p>
+          <h2 id="styleTitle">Home Office Minimalista</h2>
+          <p id="styleSummary"></p>
+        </div>
+        <ul class="style-qualities" id="styleQualities"></ul>
+      </section>
+
+      <section class="studio-stage">
+        <div class="carousel" aria-label="Carrossel de tons do home office">
+          <div class="carousel__viewport">
+            <img id="carouselImg" src="../img/Homeofficeminimalisata (1).jpg" alt="imagem 1" />
+            <div class="carousel__caption">
+              <span id="carouselCounter">01 / 05</span>
+              <strong id="carouselToneName">Off-White Quente / Branco Quebrado (Leveza e Amplitude)</strong>
+            </div>
+            <button type="button" class="carousel__btn carousel__btn--prev" id="prevSlide" aria-label="Tom anterior">‹</button>
+            <button type="button" class="carousel__btn carousel__btn--next" id="nextSlide" aria-label="Próximo tom">›</button>
+          </div>
+          <div class="carousel__dots" id="carouselDots" aria-label="Indicadores do carrossel"></div>
+          <p class="img-fallback" id="imgFallback"></p>
+        </div>
+
+        <aside class="tone-inspector">
+          <div class="tone-inspector__head">
+            <p class="eyebrow">5 tons de MDF fosco</p>
+            <h3>Clique para inspecionar</h3>
+          </div>
+
+          <div class="tone-list" id="toneList"></div>
+
+          <div class="tone-detail">
+            <span class="tone-detail__badge" id="activeToneTag">Tom 01</span>
+            <h4 id="activeToneTitle">Off-White Quente / Branco Quebrado (Leveza e Amplitude)</h4>
+
+            <div class="spec-grid">
+              <div class="spec-box">
+                <strong>Por que funciona</strong>
+                <p id="activeWhy"></p>
+              </div>
+              <div class="spec-box">
+                <strong>Padrões de referência</strong>
+                <p id="activeRefs"></p>
+              </div>
+              <div class="spec-box">
+                <strong>Combina com</strong>
+                <p id="activePairing"></p>
+              </div>
+            </div>
+
+            <a id="quoteFromRoom" href="../index.html#orcamento" class="btn btn--primary btn--full">
+              Levar este estilo e tom ao orçamento
+            </a>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/site.js" defer></script>
+  <script>
+    (function () {
+      const HOMEOFFICE_ESTILOS = {
+        minimalista: {
+          nome: "Home Office Minimalista",
+          resumo:
+            "O acabamento fosco (mate/acetinado) em MDF evita reflexos incômodos das telas e da iluminação no dia a dia, traz estética limpa, silenciosa e sofisticada e disfarça melhor marcas de toque.",
+          qualidades: [
+            "Zero reflexo incômodo em telas e bancadas",
+            "Leitura silenciosa para foco prolongado",
+            "Padrões de referência em marcas nacionais",
+          ],
+          tons: [
+            {
+              titulo: "Off-White Quente / Branco Quebrado (Leveza e Amplitude)",
+              swatch: "#ece6dc",
+              img: "../img/Homeofficeminimalisata (1).jpg",
+              why: "Diferente do branco puro (que pode parecer clínico ou frio demais), o off-white aquece o ambiente sem perder a sensação de amplitude e limpeza visual essencial ao minimalismo.",
+              refs: "Gianduia (Duratex - versão fosca/trama), Areia (Guararapes) ou Branco Diamante/Tx mais suave, Alabastro (Berneck).",
+              pairing: "Iluminação natural abundante, cadeiras ergonômicas cinzas ou brancas e detalhes em madeira clara.",
+            },
+            {
+              titulo: "Greige / Taupe Claro (Equilíbrio Contemporâneo)",
+              swatch: "#c7beb0",
+              img: "../img/Homeofficeminimalisata (2).jpg",
+              why: "É a fusão perfeita entre o cinza e o bege. Cria um fundo neutro, acolhedor e elegante que não cansa a vista durante longas horas de trabalho e esconde muito bem a poeira do dia a dia.",
+              refs: "Kashmir (Arauco), Argila (Duratex), Fendi (Guararapes) ou Lino (Berneck).",
+              pairing: "Metais em preto fosco, luminárias minimalistas e plantas naturais.",
+            },
+            {
+              titulo: "Madeira Clara Natural Fosca (Aconchego Escandinavo / Japandi)",
+              swatch: "#c4a783",
+              img: "../img/Homeofficeminimalisata (3).jpg",
+              why: "O minimalismo moderno pede um elemento orgânico para não ficar monótono. Madeiras claras com poros abertos e acabamento fosco trazem calor humano e calma para o espaço de foco.",
+              refs: "Carvalho Hanover ou Carvalho Malva (Duratex), Curupixá / Tauari (Guararapes), Frassino (Berneck).",
+              pairing: "Frentes de gavetas em Off-White ou Greige (usando a madeira apenas no tampo da mesa ou em prateleiras).",
+            },
+            {
+              titulo: "Verde Sálvia / Verde Acinzentado Fosco (Foco e Serenidade)",
+              swatch: "#7f8f83",
+              img: "../img/Homeofficeminimalisata (4).jpg",
+              why: "Tons de verde dessaturados e fechados conectam o ambiente à natureza, reduzem a fadiga visual e ajudam na concentração sem roubar a cena como uma cor vibrante faria.",
+              refs: "Verde Floresta ou Sálvia (Guararapes), Verde Jade (Duratex), Oliva (Arauco).",
+              pairing: "Tampos em madeira clara, puxadores cava (usinados na própria madeira) e cadeiras em tons neutros.",
+            },
+            {
+              titulo: "Cinza Chumbo / Grafite Fosco (Contraste e Sobriedade)",
+              swatch: "#434240",
+              img: "../img/Homeofficeminimalisata (5).jpg",
+              why: "Ideal para quem prefere um minimalismo mais arquitetônico e sóbrio, ou para ser usado pontualmente (como em um nicho, painel ou estrutura inferior) para dar profundidade e destacar monitores e acessórios.",
+              refs: "Grafite ou Cinza Sagrado (Duratex), Chumbo (Arauco), Nero / Carbono (Berneck - linhas com toque aveludado/anti-impressão digital).",
+              pairing: "Fitas de LED embutidas (luz neutra ou quente 3000K–4000K) para evitar que o espaço pareça escuro.",
+            },
+          ],
+        },
+
+        criativo: {
+          nome: "Home Office Criativo",
+          resumo:
+            "Ideal para estúdios de design, arquitetura, edição de vídeo, moda ou produção de conteúdo: o acabamento fosco (mate/aveludado) traz personalidade e profundidade sem gerar brilhos que distraem ou interferem na percepção cromática das telas.",
+          qualidades: [
+            "Fidelidade cromática sem brilhos nas telas",
+            "Identidade de ateliê e estímulo visual",
+            "Textura aveludada para estantes e painéis",
+          ],
+          tons: [
+            {
+              titulo: "Azul Petróleo / Azul Marinho Profundo (Foco e Sofisticação Artística)",
+              swatch: "#2c4957",
+              img: "../img/Homeofficecriativo (1).jpg",
+              why: "É uma cor envolvente que transmite segurança, profundidade intelectual e inspira confiança. No acabamento fosco, ganha um aspecto aveludado e editorial que funciona muito bem como fundo para estantes de livros, quadros e objetos de referência.",
+              refs: "Azul Secreto (Duratex), Azul Profundo (Guararapes) ou Oceano (Arauco).",
+              pairing: "Detalhes em madeira mel/carvalho, luminárias em latão ou dourado fosco e cadeiras em couro caramelo ou cinza.",
+            },
+            {
+              titulo: "Terracota / Argila Queimada (Energia, Calor e Expressão)",
+              swatch: "#b86b52",
+              img: "../img/Homeofficecriativo (2).jpg",
+              why: "Tons terrosos avermelhados ou alaranjados despertam entusiasmo, calor humano e originalidade sem a agressividade de um vermelho vivo. Dá ao escritório uma atmosfera acolhedora de ateliê contemporâneo.",
+              refs: "Terracota (Guararapes), Canela ou Marsala suave (Duratex), Páprica (Arauco).",
+              pairing: "Paredes off-white, plantas pendentes (como jiboias e samambaias), palhinha natural e detalhes em preto fosco.",
+            },
+            {
+              titulo: "Verde Esmeralda / Verde Botânico Escuro (Vitalidade e Equilíbrio Mental)",
+              swatch: "#2f6b56",
+              img: "../img/Homeofficecriativo (3).jpg",
+              why: "Diferente do verde sálvia (mais calmo e minimalista), um verde mais rico e saturado traz frescor, conexão orgânica e energia criativa para projetos de longa duração, mantendo o conforto visual.",
+              refs: "Verde Real (Duratex), Alecrim / Verde Floresta (Guararapes), Esmeralda (Berneck).",
+              pairing: "Bancadas em madeira clara, quadros coloridos, iluminação indireta quente (3000K) e acessórios em cerâmica artesanal.",
+            },
+            {
+              titulo: "Mostarda / Ocre Suave (Otimismo e Estímulo Visual)",
+              swatch: "#c79a42",
+              img: "../img/Homeofficecriativo (4).jpg",
+              why: "O amarelo fechado (mostarda ou ocre) estimula o raciocínio rápido, o otimismo e as ideias fora da caixa. Usado em nichos, armários superiores ou na frente de gaveteiros, cria um ponto focal vibrante sem cansar a visão.",
+              refs: "Curry (Guararapes), Gema / Ocre (Duratex) ou padrões amarelados foscos de linhas criativas (Arauco/Berneck).",
+              pairing: "Base neutra em cinza-claro ou branco gelo, estruturas metálicas pretas e madeira freijó.",
+            },
+            {
+              titulo: "Rosa Antigo / Rosé Acinzentado (Leveza Contemporânea e Originalidade)",
+              swatch: "#c59f9b",
+              img: "../img/Homeofficecriativo (5).jpg",
+              why: "Um tom moderno, descontraído e altamente estético (muito usado em estúdios de design e criação de conteúdo). Traz suavidade e originalidade sem parecer infantil, funcionando quase como um neutro colorido.",
+              refs: "Rosa Glamour ou Quartzo (Duratex), Blush (Guararapes), Rosé (Berneck).",
+              pairing: "Cinza urbano, madeira natural clara, metais escovados e iluminação difusa.",
+            },
+          ],
+        },
+      };
+
+      let estiloAtual = "minimalista";
+      let indiceTom = 0;
+
+      const pills = Array.from(document.querySelectorAll(".style-pill"));
+      const styleTitleEl = document.getElementById("styleTitle");
+      const styleSummaryEl = document.getElementById("styleSummary");
+      const styleQualitiesEl = document.getElementById("styleQualities");
+
+      const carouselImgEl = document.getElementById("carouselImg");
+      const carouselCounterEl = document.getElementById("carouselCounter");
+      const carouselToneNameEl = document.getElementById("carouselToneName");
+      const carouselDotsEl = document.getElementById("carouselDots");
+      const imgFallbackEl = document.getElementById("imgFallback");
+
+      const toneListEl = document.getElementById("toneList");
+      const activeToneTagEl = document.getElementById("activeToneTag");
+      const activeToneTitleEl = document.getElementById("activeToneTitle");
+      const activeWhyEl = document.getElementById("activeWhy");
+      const activeRefsEl = document.getElementById("activeRefs");
+      const activePairingEl = document.getElementById("activePairing");
+      const quoteFromRoomEl = document.getElementById("quoteFromRoom");
+
+      function atualizarSlide() {
+        const dados = HOMEOFFICE_ESTILOS[estiloAtual];
+        const tom = dados.tons[indiceTom];
+
+        imgFallbackEl.classList.remove("is-visible");
+        carouselImgEl.src = tom.img;
+        carouselImgEl.alt = `${dados.nome} — ${tom.titulo}`;
+        carouselCounterEl.textContent = "0" + (indiceTom + 1) + " / 0" + dados.tons.length;
+        carouselToneNameEl.textContent = tom.titulo;
+
+        activeToneTagEl.textContent = "Tom 0" + (indiceTom + 1);
+        activeToneTitleEl.textContent = tom.titulo;
+        activeWhyEl.textContent = tom.why;
+        activeRefsEl.textContent = tom.refs;
+        activePairingEl.textContent = tom.pairing;
+
+        quoteFromRoomEl.href =
+          "criarorçamento.html?ambiente=Home%20Office&estilo=" +
+          encodeURIComponent(dados.nome) +
+          "&tom=" +
+          encodeURIComponent(tom.titulo) +
+          "";
+
+        toneListEl.querySelectorAll(".tone-item").forEach(function (el, i) {
+          el.classList.toggle("is-active", i === indiceTom);
+          el.setAttribute("aria-pressed", String(i === indiceTom));
+        });
+        carouselDotsEl.querySelectorAll(".carousel-dot").forEach(function (el, i) {
+          el.classList.toggle("is-active", i === indiceTom);
+          el.setAttribute("aria-pressed", String(i === indiceTom));
+        });
+      }
+
+      function renderizarEstilo() {
+        const dados = HOMEOFFICE_ESTILOS[estiloAtual];
+        styleTitleEl.textContent = dados.nome;
+        styleSummaryEl.textContent = dados.resumo;
+
+        styleQualitiesEl.innerHTML = dados.qualidades
+          .map(function (q) { return "<li>" + q + "</li>"; })
+          .join("");
+
+        toneListEl.innerHTML = dados.tons
+          .map(function (t, i) {
+            return (
+              '<button type="button" class="tone-item ' +
+              (i === indiceTom ? "is-active" : "") +
+              '" data-index="' +
+              i +
+              '">' +
+              '<span class="tone-swatch" style="background:' + t.swatch + '"></span>' +
+              '<span class="tone-item__num">0' + (i + 1) + "</span>" +
+              '<span class="tone-item__name">' + t.titulo + "</span>" +
+              "</button>"
+            );
+          })
+          .join("");
+
+        carouselDotsEl.innerHTML = dados.tons
+          .map(function (t, i) {
+            return (
+              '<button type="button" class="carousel-dot ' +
+              (i === indiceTom ? "is-active" : "") +
+              '" data-index="' +
+              i +
+              '" aria-label="Ver ' + t.titulo + '"></button>'
+            );
+          })
+          .join("");
+
+        atualizarSlide();
+      }
+
+      carouselImgEl.addEventListener("error", function () {
+        imgFallbackEl.textContent =
+          "Imagem não encontrada em: " + carouselImgEl.getAttribute("src") + " (confira maiúsculas/espaços e extensão na pasta img).";
+        imgFallbackEl.classList.add("is-visible");
+      });
+
+      pills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          estiloAtual = pill.dataset.style;
+          indiceTom = 0;
+          pills.forEach(function (p) {
+            const ativo = p === pill;
+            p.classList.toggle("is-active", ativo);
+            p.setAttribute("aria-pressed", String(ativo));
+          });
+          renderizarEstilo();
+        });
+      });
+
+      document.getElementById("prevSlide").addEventListener("click", function () {
+        const total = HOMEOFFICE_ESTILOS[estiloAtual].tons.length;
+        indiceTom = (indiceTom - 1 + total) % total;
+        atualizarSlide();
+      });
+
+      document.getElementById("nextSlide").addEventListener("click", function () {
+        const total = HOMEOFFICE_ESTILOS[estiloAtual].tons.length;
+        indiceTom = (indiceTom + 1) % total;
+        atualizarSlide();
+      });
+
+      toneListEl.addEventListener("click", function (e) {
+        const btn = e.target.closest(".tone-item");
+        if (!btn) return;
+        indiceTom = Number(btn.dataset.index);
+        atualizarSlide();
+      });
+
+      carouselDotsEl.addEventListener("click", function (e) {
+        const btn = e.target.closest(".carousel-dot");
+        if (!btn) return;
+        indiceTom = Number(btn.dataset.index);
+        atualizarSlide();
+      });
+
+      renderizarEstilo();
+    })();
+  </script>
+</body>
+</html>

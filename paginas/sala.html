@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sala — Atelier Marcenaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --stone: #ece7de;
+      --dark: #161513;
+      --dark-elevated: #201e1b;
+      --ink: #1b1a17;
+      --muted: #66625b;
+      --line: rgba(27, 26, 23, 0.14);
+      --line-dark: rgba(246, 244, 239, 0.16);
+      --gold: #b89863;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    .container { width: min(1180px, 92vw); margin: 0 auto; }
+
+    /* HEADER */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(246, 244, 239, 0.9);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      letter-spacing: 0.14em;
+    }
+    .brand span { font-weight: 400; color: var(--muted); }
+
+    .nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+    }
+    .nav__cta {
+      padding: 10px 18px;
+      border: 1px solid var(--ink);
+      transition: 0.25s ease;
+    }
+    .nav__cta:hover { background: var(--ink); color: var(--bg); }
+
+    .section { padding: 72px 0 104px; }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .eyebrow--gold { color: var(--gold); }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.1;
+      margin: 0;
+    }
+    h1 { font-size: clamp(2.4rem, 4.8vw, 4rem); }
+    h2 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); }
+    h3 { font-size: 1.35rem; }
+
+    .room-subtitle { max-width: 62ch; color: var(--muted); margin: 12px 0 36px; }
+
+    /* SELETOR DE ESTILOS */
+    .style-selector {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .style-pill {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 18px 20px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: 0.25s ease;
+    }
+    .style-pill span { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--muted); }
+    .style-pill strong { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; }
+    .style-pill.is-active {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: var(--bg);
+    }
+    .style-pill.is-active span { color: var(--gold); }
+
+    /* RESUMO DO ESTILO */
+    .style-overview {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      padding: 28px 32px;
+      background: var(--stone);
+      border: 1px solid var(--line);
+      margin-bottom: 36px;
+    }
+    .style-overview__main p:last-child { margin: 10px 0 0; color: var(--muted); }
+
+    .style-qualities {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      align-content: center;
+    }
+    .style-qualities li {
+      padding-left: 16px;
+      border-left: 2px solid var(--gold);
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    /* CARROSSEL + INSPEÇÃO */
+    .studio-stage {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .carousel__viewport {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--dark);
+      overflow: hidden;
+    }
+
+    .carousel__caption {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(22, 21, 19, 0.86);
+      color: var(--bg);
+      backdrop-filter: blur(8px);
+    }
+    .carousel__caption span { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--gold); flex-shrink: 0; }
+    .carousel__caption strong { font-weight: 400; font-size: 0.9rem; }
+
+    .carousel__btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(246, 244, 239, 0.45);
+      background: rgba(22, 21, 19, 0.7);
+      color: var(--bg);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+    .carousel__btn--prev { left: 14px; }
+    .carousel__btn--next { right: 14px; }
+
+    .carousel__dots { display: flex; gap: 8px; margin-top: 14px; }
+    .carousel-dot {
+      flex: 1;
+      height: 3px;
+      border: 0;
+      background: var(--line);
+      cursor: pointer;
+      padding: 0;
+    }
+    .carousel-dot.is-active { background: var(--dark); }
+
+    .tone-inspector {
+      border: 1px solid var(--line);
+      background: #fbfaf7;
+      padding: 24px;
+      display: grid;
+      gap: 20px;
+    }
+    .tone-inspector__head h3 { margin-top: 4px; }
+
+    .tone-list { display: grid; gap: 8px; }
+    .tone-item {
+      display: grid;
+      grid-template-columns: 16px 28px 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+    .tone-item.is-active { border-color: var(--dark); background: var(--stone); font-weight: 500; }
+    .tone-swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.2); }
+    .tone-item__num { font-size: 0.76rem; color: var(--muted); }
+
+    .tone-detail {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 12px;
+    }
+    .tone-detail__badge { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); }
+    .tone-detail h4 { font-size: 1.4rem; }
+
+    .spec-grid {
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .spec-box {
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .spec-box strong {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .spec-box p { margin: 0; color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid var(--dark);
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .btn--primary { background: var(--dark); color: var(--bg); }
+    .btn--full { width: 100%; }
+
+    .img-fallback {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #8a4b2b;
+      display: none;
+    }
+    .img-fallback.is-visible { display: block; }
+
+    @media (max-width: 960px) {
+      .style-selector,
+      .style-overview,
+      .studio-stage { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="../index.html" class="brand">ATELIER <span>MARCENARIA</span></a>
+      <nav class="nav" id="siteNav" aria-label="Navegação">
+        <a href="../index.html#projetos">Cômodos</a>
+        <a href="../index.html#materioteca">Materioteca</a>
+        <a href="../index.html#orcamento" class="nav__cta">Monte seu Orçamento</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="Abrir menu"><span class="nav-toggle__icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <a href="../index.html#projetos" class="back-link">← Voltar para todos os cômodos</a>
+      <p class="eyebrow">Curadoria por Estilo &amp; Paleta</p>
+      <h1>Sala</h1>
+      <p class="room-subtitle">
+        Escolha uma linguagem arquitetônica e navegue pelas 5 paletas de madeira e acabamentos no carrossel interativo.
+      </p>
+
+      <div class="style-selector" role="group" aria-label="Estilos de sala">
+        <button type="button" class="style-pill is-active" data-style="moderna" aria-pressed="true">
+          <span>01</span>
+          <strong>Contemporânea / Moderna</strong>
+        </button>
+        <button type="button" class="style-pill" data-style="industrial" aria-pressed="false">
+          <span>02</span>
+          <strong>Industrial</strong>
+        </button>
+        <button type="button" class="style-pill" data-style="organica" aria-pressed="false">
+          <span>03</span>
+          <strong>Orgânica</strong>
+        </button>
+      </div>
+
+      <section class="style-overview" aria-live="polite">
+        <div class="style-overview__main">
+          <p class="eyebrow eyebrow--gold">Estilo selecionado</p>
+          <h2 id="styleTitle">Sala Contemporânea / Moderna</h2>
+          <p id="styleSummary"></p>
+        </div>
+        <ul class="style-qualities" id="styleQualities"></ul>
+      </section>
+
+      <section class="studio-stage">
+        <div class="carousel" aria-label="Carrossel de paletas da sala">
+          <div class="carousel__viewport">
+            <img id="carouselImg" src="../img/salamoderna (1).jpg" alt="imagem 1" />
+            <div class="carousel__caption">
+              <span id="carouselCounter">01 / 05</span>
+              <strong id="carouselToneName">Greige / Areia Quente + Off-White Fosco</strong>
+            </div>
+            <button type="button" class="carousel__btn carousel__btn--prev" id="prevSlide" aria-label="Paleta anterior">‹</button>
+            <button type="button" class="carousel__btn carousel__btn--next" id="nextSlide" aria-label="Próxima paleta">›</button>
+          </div>
+          <div class="carousel__dots" id="carouselDots" aria-label="Indicadores do carrossel"></div>
+          <p class="img-fallback" id="imgFallback"></p>
+        </div>
+
+        <aside class="tone-inspector">
+          <div class="tone-inspector__head">
+            <p class="eyebrow">5 paletas de referência</p>
+            <h3>Clique para inspecionar</h3>
+          </div>
+
+          <div class="tone-list" id="toneList"></div>
+
+          <div class="tone-detail">
+            <span class="tone-detail__badge" id="activeToneTag">Paleta 01</span>
+            <h4 id="activeToneTitle">Greige / Areia Quente + Off-White Fosco</h4>
+
+            <div class="spec-grid">
+              <div class="spec-box">
+                <strong id="specLabel1">Por que funciona</strong>
+                <p id="activeWhy"></p>
+              </div>
+              <div class="spec-box">
+                <strong id="specLabel2">Na marcenaria</strong>
+                <p id="activeJoinery"></p>
+              </div>
+              <div class="spec-box">
+                <strong id="specLabel3">Combina com</strong>
+                <p id="activePairing"></p>
+              </div>
+            </div>
+
+            <a id="quoteFromRoom" href="../index.html#orcamento" class="btn btn--primary btn--full">
+              Levar este estilo e paleta ao orçamento
+            </a>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/site.js" defer></script>
+  <script>
+    (function () {
+      const SALA_ESTILOS = {
+        moderna: {
+          nome: "Sala Contemporânea / Moderna",
+          resumo:
+            "O segredo da paleta está no equilíbrio entre superfícies amplas, linhas limpas e contrastes controlados — valorizando a marcenaria sem puxar para o excesso de molduras do clássico nem para a frieza de um minimalismo estéril.",
+          qualidades: [
+            "Base, madeira/marcenaria e ponto de contraste",
+            "Painéis contínuos, cava ou push-open",
+            "Valorização de TV, arte e luz indireta",
+          ],
+          labels: ["Por que funciona", "Na marcenaria", "Combina com"],
+          tons: [
+            {
+              titulo: "Greige / Areia Quente + Off-White Fosco",
+              swatch: "#cfc5b6",
+              img: "../img/salamoderna (1).jpg",
+              why: "É o neutro mais seguro e sofisticado do momento. Evita o cinza chapado e o bege amarelado antigo.",
+              joinery: "Painéis em MDF fosco greige/areia com nichos ou portas em off-white acetinado.",
+              pairing: "Tecidos em linho, pedra natural clara (travertino/quartzo) e metais pretos ou champanhe.",
+            },
+            {
+              titulo: "Cinza-Quente (Warm Gray) / Grafite Suave + Madeira Média",
+              swatch: "#7b746d",
+              img: "../img/salamoderna (2).jpg",
+              why: "Cria profundidade arquitetônica e destaca TV, obras de arte e iluminação indireta.",
+              joinery: "Rack ou estante em madeira média (como freijó ou carvalho natural) contrapondo um painel em laca/MDF cinza-chumbo ou grafite fosco.",
+              pairing: "Couro caramelo, tapetes texturizados e iluminação quente (2700K–3000K).",
+            },
+            {
+              titulo: "Off-White / Branco Quente + Carvalho Claro ou Freijó",
+              swatch: "#e5dccb",
+              img: "../img/salamoderna (3).jpg",
+              why: "Amplia visualmente a sala e mantém a sensação de leveza e frescor.",
+              joinery: "Ripados discretos, painéis contínuos sem puxadores aparentes (cava ou push-open) e bancadas limpas.",
+              pairing: "Plantas de folhas grandes, cerâmica artesanal e detalhes em latão escovado.",
+            },
+            {
+              titulo: "Fendi / Taupe Moderno + Preto Fosco (em doses)",
+              swatch: "#8e7f72",
+              img: "../img/salamoderna (4).jpg",
+              why: "Entrega estética de apartamento de revista, com ar urbano e acolhedor ao mesmo tempo.",
+              joinery: "Armários altos ou aparador em fendi/taupe fosco com perfis metálicos, nichos ou pés em preto fosco.",
+              pairing: "Vidro reflecta bronze/fumê, espelhos sem moldura pesada e estofados em bouclé ou sarja.",
+            },
+            {
+              titulo: "Verde-Oliva / Verde-Sálvia Profundo + Base Neutra",
+              swatch: "#5f6b5c",
+              img: "../img/salamoderna (5).jpg",
+              why: "Funciona como cor de destaque madura e moderna, sem perder a elegância.",
+              joinery: "Melhor aplicar em uma parede de apoio, buffet ou estante específica, mantendo teto, cortinas e sofá em areia ou off-white.",
+              pairing: "Madeira natural, mármore claro e metais escovados.",
+            },
+          ],
+        },
+
+        industrial: {
+          nome: "Sala Industrial",
+          resumo:
+            "Com estante de estrutura metálica preta, prateleiras encorpadas e módulos fechados para esconder a bagunça, a paleta precisa equilibrar o peso do ferro e a textura da madeira sem deixar o ambiente escuro ou cansativo.",
+          qualidades: [
+            "Estrutura metálica preta + prateleiras grossas",
+            "Módulos fechados para reduzir ruído visual",
+            "Equilíbrio térmico com luz 2700K–3000K",
+          ],
+          labels: ["Por que funciona", "Áreas fechadas", "Direção de uso"],
+          tons: [
+            {
+              titulo: "Madeira Encorpada (Nogueira / Carvalho Rústico) + Concreto / Cinza-Urbano",
+              swatch: "#5f493b",
+              img: "../img/salaindustrical (1).jpg",
+              why: "É a leitura mais autêntica do industrial. As prateleiras grossas em MDF amadeirado esquentam o metal preto, enquanto o cinza urbano nas paredes/base mantém a identidade arquitetônica.",
+              joinery: "Portas e gavetões em MDF cinza-concreto fosco ou no mesmo madeirado para disfarçar emendas.",
+              pairing: "Base arquitetônica urbana com volume encorpado e leitura contínua.",
+            },
+            {
+              titulo: "Carvalho Médio/Mel + Preto Fosco + Off-White / Areia Quente",
+              swatch: "#b88a58",
+              img: "../img/salaindustrical (2).jpg",
+              why: "Suaviza o contraste do ferro preto e evita que a estante 'engula' a sala. Ideal para apartamentos com metragem menor ou menos luz natural.",
+              joinery: "Frentes em off-white ou areia fosco, deixando o peso visual concentrado nas prateleiras e nos montantes metálicos.",
+              pairing: "Recomendado para ambientes compactos ou com menor incidência solar.",
+            },
+            {
+              titulo: "Imbuia / Carvalho Escuro + Grafite Suave (Fundo Fechado)",
+              swatch: "#3b322d",
+              img: "../img/salaindustrical (3).jpg",
+              why: "Sofisticada, editorial e com clima de loft noturno. Funciona muito bem quando a iluminação indireta (2700K–3000K) valoriza os nichos abertos.",
+              joinery: "MDF grafite fosco ou chumbo acetinado com puxadores cavados/metálicos discretos para camuflar o volume.",
+              pairing: "Clima de loft noturno com recorte luminoso controlado.",
+            },
+            {
+              titulo: "Freijó / Carvalho Claro + Tijolinho / Terracota Queimado (em doses)",
+              swatch: "#a86b52",
+              img: "../img/salaindustrical (4).jpg",
+              why: "Traz calor orgânico e quebra a rigidez geométrica da estrutura preta, combinando com couro caramelo, plantas e tapetes tecidos.",
+              joinery: "MDF freijó ou areia-claro, deixando o tom terroso para a parede de fundo ou detalhes decorativos.",
+              pairing: "Couro caramelo, plantas e tapetes tecidos.",
+            },
+            {
+              titulo: "Taupe / Fendi Industrial + Madeira Média + Metal Preto",
+              swatch: "#897a6b",
+              img: "../img/salaindustrical (5).jpg",
+              why: "Faz a ponte entre o industrial e o contemporâneo, entregando um visual mais limpo e menos 'oficina'.",
+              joinery: "Portas em MDF taupe/fendi supermate (ótimas contra marcas de dedo) com prateleiras em madeira média para manter a textura.",
+              pairing: "Acabamento supermate de alta resistência ao toque diário.",
+            },
+          ],
+        },
+
+        organica: {
+          nome: "Sala Orgânica",
+          resumo:
+            "Com cantos arredondados em racks, aparadores e painéis, composições mais fluidas e foco em marcenaria/MDF, a paleta ideal valoriza a continuidade visual, o toque fosco e o calor natural sem criar contrastes duros.",
+          qualidades: [
+            "Cantos curvos em racks, aparadores e painéis",
+            "Toque fosco ou supermate sem contrastes duros",
+            "Continuidade visual e calor natural",
+          ],
+          labels: ["Por que funciona", "Na marcenaria", "Combina com"],
+          tons: [
+            {
+              titulo: "Areia Quente + Off-White Fosco (Base Monocromática)",
+              swatch: "#d6cbb9",
+              img: "../img/salaorganica (1).jpg",
+              why: "É a leitura mais serena e atemporal do orgânico. Os cantos curvos ganham protagonismo pela luz e sombra, sem depender de cores fortes.",
+              joinery: "Rack e aparador curvos em MDF areia fosco ou supermate, com nichos/tampos em off-white ou pedra clara.",
+              pairing: "Leitura monocromática suave com foco em geometria curva.",
+            },
+            {
+              titulo: "Terracota Suave / Argila + Areia-Claro",
+              swatch: "#b87c65",
+              img: "../img/salaorganica (2).jpg",
+              why: "Traz o calor da terra cozida de forma acolhedora e sofisticada, sem pesar como um vermelho queimado.",
+              joinery: "Frente curva ou lateral arredondada em MDF argila/terracota suave combinada com base e paredes em areia-claro.",
+              pairing: "Acolhimento terroso equilibrado por superfícies claras.",
+            },
+            {
+              titulo: "Freijó / Carvalho Claro + Branco Quente / Algodão",
+              swatch: "#cfb898",
+              img: "../img/salaorganica (3).jpg",
+              why: "Mantém a leveza e a sensação de respiro, reforçando a conexão com a natureza por meio dos veios suaves.",
+              joinery: "Ripados curvos ou painéis contínuos em MDF freijó/carvalho claro com tampos arredondados em branco quente acetinado.",
+              pairing: "Veios suaves e luminosidade natural contínua.",
+            },
+            {
+              titulo: "Greige / Linho Natural + Caramelo Suave (em doses)",
+              swatch: "#b89b7e",
+              img: "../img/salaorganica (4).jpg",
+              why: "Cria uma transição elegante entre o neutro urbano e o calor orgânico, funcionando muito bem com sofás em bouclé, linho ou sarja.",
+              joinery: "Corpo principal em MDF greige fosco com detalhes em couro/madeira caramelo nos puxadores ou pés curvos.",
+              pairing: "Sofás em bouclé, linho ou sarja.",
+            },
+            {
+              titulo: "Verde-Sálvia Acinzentado + Pedra/Areia",
+              swatch: "#8d998d",
+              img: "../img/salaorganica (5).jpg",
+              why: "Introduz um toque botânico calmo que conversa com plantas de folhas largas e cerâmicas artesanais.",
+              joinery: "Aparador ou módulo curvo em MDF verde-sálvia fosco equilibrado por paredes, cortinas e tapete em areia/pedra.",
+              pairing: "Plantas de folhas largas e cerâmicas artesanais.",
+            },
+          ],
+        },
+      };
+
+      let estiloAtual = "moderna";
+      let indiceTom = 0;
+
+      const pills = Array.from(document.querySelectorAll(".style-pill"));
+      const styleTitleEl = document.getElementById("styleTitle");
+      const styleSummaryEl = document.getElementById("styleSummary");
+      const styleQualitiesEl = document.getElementById("styleQualities");
+
+      const specLabel1El = document.getElementById("specLabel1");
+      const specLabel2El = document.getElementById("specLabel2");
+      const specLabel3El = document.getElementById("specLabel3");
+
+      const carouselImgEl = document.getElementById("carouselImg");
+      const carouselCounterEl = document.getElementById("carouselCounter");
+      const carouselToneNameEl = document.getElementById("carouselToneName");
+      const carouselDotsEl = document.getElementById("carouselDots");
+      const imgFallbackEl = document.getElementById("imgFallback");
+
+      const toneListEl = document.getElementById("toneList");
+      const activeToneTagEl = document.getElementById("activeToneTag");
+      const activeToneTitleEl = document.getElementById("activeToneTitle");
+      const activeWhyEl = document.getElementById("activeWhy");
+      const activeJoineryEl = document.getElementById("activeJoinery");
+      const activePairingEl = document.getElementById("activePairing");
+      const quoteFromRoomEl = document.getElementById("quoteFromRoom");
+
+      function atualizarSlide() {
+        const dados = SALA_ESTILOS[estiloAtual];
+        const tom = dados.tons[indiceTom];
+
+        imgFallbackEl.classList.remove("is-visible");
+        carouselImgEl.src = tom.img;
+        carouselImgEl.alt = `${dados.nome} — ${tom.titulo}`;
+        carouselCounterEl.textContent = "0" + (indiceTom + 1) + " / 0" + dados.tons.length;
+        carouselToneNameEl.textContent = tom.titulo;
+
+        activeToneTagEl.textContent = "Paleta 0" + (indiceTom + 1);
+        activeToneTitleEl.textContent = tom.titulo;
+        activeWhyEl.textContent = tom.why;
+        activeJoineryEl.textContent = tom.joinery;
+        activePairingEl.textContent = tom.pairing;
+
+        quoteFromRoomEl.href =
+          "criarorçamento.html?ambiente=Painel%20%2F%20Sala&estilo=" +
+          encodeURIComponent(dados.nome) +
+          "&tom=" +
+          encodeURIComponent(tom.titulo) +
+          "";
+
+        toneListEl.querySelectorAll(".tone-item").forEach(function (el, i) {
+          el.classList.toggle("is-active", i === indiceTom);
+          el.setAttribute("aria-pressed", String(i === indiceTom));
+        });
+        carouselDotsEl.querySelectorAll(".carousel-dot").forEach(function (el, i) {
+          el.classList.toggle("is-active", i === indiceTom);
+          el.setAttribute("aria-pressed", String(i === indiceTom));
+        });
+      }
+
+      function renderizarEstilo() {
+        const dados = SALA_ESTILOS[estiloAtual];
+        styleTitleEl.textContent = dados.nome;
+        styleSummaryEl.textContent = dados.resumo;
+
+        specLabel1El.textContent = dados.labels[0];
+        specLabel2El.textContent = dados.labels[1];
+        specLabel3El.textContent = dados.labels[2];
+
+        styleQualitiesEl.innerHTML = dados.qualidades
+          .map(function (q) { return "<li>" + q + "</li>"; })
+          .join("");
+
+        toneListEl.innerHTML = dados.tons
+          .map(function (t, i) {
+            return (
+              '<button type="button" class="tone-item ' +
+              (i === indiceTom ? "is-active" : "") +
+              '" data-index="' +
+              i +
+              '">' +
+              '<span class="tone-swatch" style="background:' + t.swatch + '"></span>' +
+              '<span class="tone-item__num">0' + (i + 1) + "</span>" +
+              '<span class="tone-item__name">' + t.titulo + "</span>" +
+              "</button>"
+            );
+          })
+          .join("");
+
+        carouselDotsEl.innerHTML = dados.tons
+          .map(function (t, i) {
+            return (
+              '<button type="button" class="carousel-dot ' +
+              (i === indiceTom ? "is-active" : "") +
+              '" data-index="' +
+              i +
+              '" aria-label="Ver ' + t.titulo + '"></button>'
+            );
+          })
+          .join("");
+
+        atualizarSlide();
+      }
+
+      carouselImgEl.addEventListener("error", function () {
+        imgFallbackEl.textContent =
+          "Imagem não encontrada em: " + carouselImgEl.getAttribute("src") + " (confira a extensão na pasta img).";
+        imgFallbackEl.classList.add("is-visible");
+      });
+
+      pills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          estiloAtual = pill.dataset.style;
+          indiceTom = 0;
+          pills.forEach(function (p) {
+            const ativo = p === pill;
+            p.classList.toggle("is-active", ativo);
+            p.setAttribute("aria-pressed", String(ativo));
+          });
+          renderizarEstilo();
+        });
+      });
+
+      document.getElementById("prevSlide").addEventListener("click", function () {
+        const total = SALA_ESTILOS[estiloAtual].tons.length;
+        indiceTom = (indiceTom - 1 + total) % total;
+        atualizarSlide();
+      });
+
+      document.getElementById("nextSlide").addEventListener("click", function () {
+        const total = SALA_ESTILOS[estiloAtual].tons.length;
+        indiceTom = (indiceTom + 1) % total;
+        atualizarSlide();
+      });
+
+      toneListEl.addEventListener("click", function (e) {
+        const btn = e.target.closest(".tone-item");
+        if (!btn) return;
+        indiceTom = Number(btn.dataset.index);
+        atualizarSlide();
+      });
+
+      carouselDotsEl.addEventListener("click", function (e) {
+        const btn = e.target.closest(".carousel-dot");
+        if (!btn) return;
+        indiceTom = Number(btn.dataset.index);
+        atualizarSlide();
+      });
+
+      renderizarEstilo();
+    })();
+  </script>
+</body>
+</html>

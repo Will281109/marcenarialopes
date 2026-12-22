@@ -1,27 +1,45 @@
-# Requisitos — Lumina Marcenaria
+# Requisitos do site Atelier Marcenaria
 
-## Objetivo
+## Objectivo
 
-Apresentar e vender móveis planejados exclusivamente de MDF por meio de uma experiência digital premium. A jornada deve começar pela inspiração — mostrando ambientes prontos, seus benefícios e soluções — e só depois conduzir o visitante à configuração personalizada.
+Atualizar o site estático existente para que clientes possam explorar ideias de marcenaria por ambiente, compreender o processo e preparar um escopo de orçamento acessível em telemóvel e desktop.
 
-## Jornada principal
+## Requisitos funcionais
 
-O visitante deve explorar ambientes prontos, filtrar por tipo de cômodo, abrir os detalhes de um projeto, entender por que aquela solução vale a pena e escolher entre personalizar a ideia ou solicitar algo semelhante.
+1. Manter página inicial, materioteca e seis páginas de ambientes existentes.
+2. Usar navegação mobile compacta, acessível por teclado e com estado anunciado.
+3. Permitir que carrosséis sejam controlados manualmente, pausados, navegados por teclado e utilizados sem animações quando o sistema prefere movimento reduzido.
+4. Permitir que a escolha do ambiente, estilo e tom nas páginas de inspiração seja preservada ao abrir o configurador.
+5. Configurador em quatro passos com pelo menos um ambiente, dados de contacto e resumo técnico actualizados. Os passos e campos devem expor nomes, estado e validação acessíveis.
+6. Não apresentar faixa monetária calculada com premissas genéricas. Explicar que o investimento será avaliado a partir do escopo.
+7. Não afirmar que o site recebe ou armazena um pedido. A pessoa revê o resumo e decide explicitamente se o partilha pelo WhatsApp.
+8. O WhatsApp abre para o número fornecido pelo proprietário: +55 61 99860-5511, em formato wa.me `5561998605511`. A mensagem é pré-preenchida com os dados necessários ao contacto.
+9. Manter formulário e site funcionais sem servidor de aplicação ou serviços com custo adicional.
+10. Corrigir erros de imagem, links, ficheiros obsoletos e erros de consola identificados na auditoria.
+11. Apresentar com clareza duas portas de entrada comerciais: soluções essenciais mais acessíveis e composições autorais de maior investimento, sem inventar preços ou atribuir valores a imagens de inspiração.
+12. Preservar no configurador, no resumo e na mensagem do WhatsApp o ponto de partida Essencial/Autoral escolhido na homepage; a escolha é orientativa e não calcula nem garante o preço final.
+13. Facilitar a exploração dos seis ambientes com atalhos de navegação e rolagem normal, sem bloquear o movimento da pessoa.
 
-A segunda jornada é o configurador guiado: escolher ambiente, escolher um formato pré-moldado, selecionar acabamento de MDF, escolher detalhes e enviar o resumo para atendimento. Não é necessário desenhar um projeto técnico livre; o objetivo é facilitar uma primeira conversa comercial.
+## Requisitos visuais e de acessibilidade
 
-## Experiência de inspiração
+- Preservar as fotografias, Cormorant Garamond, Inter e a paleta pedra/carvão/dourado, com modo escuro nocturno activado por defeito.
+- Não criar scroll horizontal em 375, 768 e 1280 px.
+- Manter alvos de toque apropriados, alternativa textual descritiva, indicador de foco e respeito por `prefers-reduced-motion`.
+- Não bloquear nem controlar a rolagem.
 
-A coleção deve contemplar cozinhas, quartos, closets, salas/painéis, home offices e lavanderias. Cada projeto pode apresentar nome, ambiente, formato, combinação de MDF, hotspots explicativos e CTA para personalizar. O preço não aparece nos ambientes prontos; a página comunica valor por meio de aproveitamento, organização, acabamento, durabilidade e grau de personalização.
+## Limites
 
-## Configurador guiado
+- Não inventar valores comerciais, localização, clientes, obras, depoimentos, prazo, garantia ou dados de contacto além do WhatsApp confirmado.
+- Não substituir fotografias do proprietário nem os ficheiros originais.
+- Não publicar a versão actualizada sem pedido explícito.
 
-O configurador deve permitir escolher ambiente, formato (linear, em L, em U, com painel), MDF (Carvalho Natural, Fendi Fosco, Verde Mineral e Grafite Intenso), além de detalhes como gavetas internas, iluminação LED, puxador perfil e portas até o teto. O preview deve atualizar ao vivo e o resumo deve ser copiado ou enviado para o WhatsApp.
+## Aceitação
 
-## Restrições
-
-A implementação inicial usa somente HTML, CSS e JavaScript no navegador, sem backend, autenticação ou banco de dados. Os projetos, acabamentos e contatos são demonstrativos e devem ser substituídos pelos dados reais da empresa antes da publicação. O configurador é uma prévia comercial e não substitui medição técnica nem projeto executivo.
-
-## Critérios de aceite
-
-A home deve separar claramente “Explorar ambientes” e “Montar meu móvel”. Filtros, modal de projeto, hotspots, seleção de ambiente/formato/acabamento, detalhes, preview e envio de resumo precisam funcionar sem recarregar a página. O layout deve permanecer utilizável no celular, com suporte a `prefers-reduced-motion`, SEO básico e manifesto de rotas.
+- As oito páginas abrem sem erro de console ou recurso local em falta.
+- Todas as variantes de estilo de cozinha carregam imagens.
+- Os seis links de ambiente abrem o configurador com as escolhas preservadas.
+- O menu mobile não ocupa uma coluna alta e fecha após a navegação.
+- O resumo não contém estimativa monetária sem base validada e declara que não é guardado pelo site.
+- O link wa.me usa `5561998605511` e transporta as escolhas para uma mensagem preenchida.
+- A navegação principal funciona com teclado e com movimento reduzido.
+- Sem overflow horizontal nos três tamanhos definidos.
