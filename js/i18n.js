@@ -23,7 +23,7 @@
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach((node) => { if (node.parentElement?.closest('.language-switcher')) return; node.nodeValue = translateText(node.nodeValue); });
+    nodes.forEach((node) => { if (node.parentElement?.closest('.language-switcher,[data-room-static]')) return; node.nodeValue = translateText(node.nodeValue); });
     document.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach((element) => ['placeholder','aria-label','title','alt'].forEach((attr) => { if (element.hasAttribute(attr)) element.setAttribute(attr, translateText(element.getAttribute(attr))); }));
     document.querySelectorAll('meta[name="description"]').forEach((meta) => { meta.content = translateText(meta.content); });
     const switcher = document.querySelector('.language-switcher');
