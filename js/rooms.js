@@ -16,10 +16,38 @@
     banheiro:[['Banheirotexturizado','Texturizado'],['BanheiroContemporâneo','Spa contemporâneo']],
     'home-office':[['Homeofficeminimalisata','Minimalista'],['Homeofficecriativo','Criativo']]
   };
-  const toneNames = ['Off-white quente','Greige / areia','Madeira natural','Verde mineral','Grafite fosco'];
-  const toneSwatches = ['#eee8de','#c9bdae','#b68b61','#87968a','#4a4946'];
+  const toneProfiles = {
+    cozinha:[
+      {names:['Carvalho mel','Greige taupe','Verde sálvia','Off-white','Branco quente'],swatches:['#b58a5e','#8c8880','#6f7d70','#e6e2da','#d8d4cb']},
+      {names:['Cinza névoa','Grafite','Fendi quente','Cinza claro','Off-white'],swatches:['#aaa9a1','#3f4240','#8c877f','#c8c9c4','#e4e2db']},
+      {names:['Nogueira','Verde mineral','Grafite','Fendi','Carvalho natural'],swatches:['#4a3327','#66776d','#303331','#a69b8d','#b68d62']}
+    ],
+    quarto:[
+      {names:['Freijó médio','Areia','Greige','Verde acinzentado','Nogueira'],swatches:['#9c7048','#c0b3a2','#9d9990','#7f8d83','#5c3e2c']},
+      {names:['Linho claro','Off-white','Branco quente','Carvalho claro','Greige suave'],swatches:['#ddd6cb','#eeeae2','#e8e3d8','#c6a77c','#c1bbb1']},
+      {names:['Nogueira escura','Azul acinzentado','Verde sálvia','Taupe','Off-white'],swatches:['#5a3b2b','#778594','#8c9b8b','#a49b8d','#e5ded3']}
+    ],
+    sala:[
+      {names:['Areia quente','Carvalho','Grafite','Verde sálvia','Greige'],swatches:['#d1c5b4','#a77b4d','#464742','#728277','#aaa79e']},
+      {names:['Nogueira','Carvalho mel','Grafite','Cinza urbano','Taupe'],swatches:['#6e4935','#b17c45','#41433f','#6f6c64','#82786d']},
+      {names:['Verde mineral','Terracota','Madeira clara','Argila rosada','Areia'],swatches:['#829188','#b77c67','#bd9c71','#b68576','#d0c0ab']}
+    ],
+    closet:[
+      {names:['Madeira mel','Cinza urbano','Linho','Taupe','Off-white'],swatches:['#9b7048','#62645f','#d4c9b9','#9d958a','#e7e0d4']},
+      {names:['Nogueira','Carvalho natural','Carvalho claro','Greige','Branco'],swatches:['#62412e','#a9784d','#c3a57d','#aca79e','#e1ddd3']},
+      {names:['Nogueira escura','Grafite','Carvalho médio','Cinza fumê','Preto carvão'],swatches:['#4d3327','#3f403d','#8b6548','#686863','#282a28']}
+    ],
+    banheiro:[
+      {names:['Freijó','Fendi','Off-white','Verde sálvia','Nogueira'],swatches:['#ad7d4e','#958c81','#e7e1d7','#87978b','#714b34']},
+      {names:['Greige mineral','Off-white orgânico','Verde eucalipto','Carvalho mel','Cinza bruma'],swatches:['#b8aea1','#e6e0d6','#84988d','#c1a078','#aeb6b5']}
+    ],
+    'home-office':[
+      {names:['Off-white quente','Sálvia claro','Madeira natural','Verde mineral','Grafite'],swatches:['#e8e0d4','#9ba59d','#b7956b','#7a897e','#444743']},
+      {names:['Azul petróleo','Terracota','Verde esmeralda','Ocre','Rosé antigo'],swatches:['#315260','#b26750','#3d735d','#bd9843','#ad8582']}
+    ]
+  };
   const key=document.body.dataset.room; const room=data[key]; if(!room)return;
-  (room.pt.styles || []).forEach((style,index) => { const ref=tonePrefixes[key]?.[index]; style.tones=ref ? Array.from({length:5},(_,i)=>({name:toneNames[i],img:`../img/${ref[0]} (${i+1}).jpg`,swatch:toneSwatches[i]})) : []; });
+  (room.pt.styles || []).forEach((style,index) => { const ref=tonePrefixes[key]?.[index]; style.tones=ref ? Array.from({length:5},(_,i)=>({name:toneProfiles[key]?.[index]?.names[i] || `Tom ${i+1}`,img:`../img/${ref[0]} (${i+1}).jpg`,swatch:toneProfiles[key]?.[index]?.swatches[i] || '#b8b1a6'})) : []; });
   (room.es.styles || []).forEach((style,index) => { style.tones=room.pt.styles[index].tones; });
   let current=0, toneIndex=0; let lastLang=lang();
   const els={hero:document.querySelector('.room-hero'),intro:document.querySelector('.room-intro'),explorer:document.querySelector('.room-explorer'),note:document.querySelector('.room-note'),cta:document.querySelector('.room-cta')};
