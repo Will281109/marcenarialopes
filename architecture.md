@@ -14,7 +14,7 @@ O servidor de desenvolvimento serve os ficheiros estáticos em `0.0.0.0:3000`. O
 - **Layout:** homepage em narrativa de rolagem livre, com CTA por prioridade, atalhos por ambiente e portfólio alternado para criar cadência. Páginas internas com imagem e informação em dois painéis no desktop e disposição vertical em ecrãs estreitos.
 - **Elementos de assinatura:** títulos editoriais de serifa; etiquetas pequenas em caixa alta; fotografia ampla; swatches; cartões Essencial/Autoral com o ponto de partida preservado no briefing.
 - **Interacção:** controlos manuais e previsíveis. Sem scroll-jacking, autoplay ininterrupto ou informação dependente apenas de hover.
-- **Configurador 3D:** composição procedural de módulos, câmera orbitável, materiais MDF por swatch, medidas aproximadas e detalhes selecionáveis. A visualização é uma referência espacial; o investimento só é confirmado após análise do escopo.
+- **Configurador 3D:** composição procedural de módulos, câmera orbitável, materiais MDF por swatch, medidas aproximadas, quantidade paramétrica de módulos e detalhes selecionáveis. Na cozinha, a quantidade controla a sequência de armários; no closet, controla os vãos de organização. A visualização é uma referência espacial; o investimento só é confirmado após análise do escopo.
 - **Movimento:** entradas subtis nas secções, respeitando `prefers-reduced-motion`. Scroll normal continua livre.
 - **Tipografia:** Cormorant Garamond para títulos e marca; Inter para navegação, campos e texto corrente.
 - **Posicionamento:** marcenaria sob medida para diferentes níveis de investimento — do funcional e mais acessível ao autoral e de maior investimento — sem tabelas ou promessas de preço antes de avaliar o escopo.
