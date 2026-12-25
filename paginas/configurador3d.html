@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es-PY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171714">
+  <meta name="description" content="Configure sua cozinha ou closet em uma experiência 3D da Marcenaria Lopes.">
+  <title>Configure em 3D — Marcenaria Lopes</title>
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/configurador3d.css">
+</head>
+<body class="configurator-page">
+  <header class="config-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">L</span><span>Marcenaria <b>Lopes</b></span></a>
+    <div class="config-header__actions">
+      <a class="header-link" href="../index.html#ambientes" data-i18n="back">Voltar às inspirações</a>
+      <button class="language-toggle" id="languageToggle" type="button">ES / PT</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="config-intro">
+      <div class="config-shell config-intro__inner">
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">Configurador 3D · Marcenaria Lopes</p>
+          <h1 data-i18n="title">Veja seu ambiente<br><em>ganhar forma.</em></h1>
+        </div>
+        <p class="config-intro__copy" data-i18n="intro">Escolha o ambiente, combine módulos e veja uma primeira direção do seu projeto em três dimensões.</p>
+      </div>
+    </section>
+
+    <section class="config-workspace config-shell">
+      <div class="config-toolbar">
+        <div class="toolbar-step is-active"><span>01</span><strong data-i18n="stepSpace">Espaço</strong></div>
+        <div class="toolbar-step"><span>02</span><strong data-i18n="stepMaterial">Material</strong></div>
+        <div class="toolbar-step"><span>03</span><strong data-i18n="stepDetails">Detalhes</strong></div>
+        <div class="toolbar-note" data-i18n="toolbarNote">Arraste para girar · scroll para aproximar</div>
+      </div>
+
+      <div class="config-grid">
+        <section class="preview-panel" aria-label="Visualização 3D">
+          <div class="preview-stage" id="previewStage">
+            <div class="stage-topline"><span class="stage-chip" data-i18n="live">VISUALIZAÇÃO AO VIVO</span><span id="stageLabel">COZINHA · LINEAR</span></div>
+            <div id="sceneMount" class="scene-mount"></div>
+            <div class="stage-bottomline"><span data-i18n="stageHint">A composição é uma referência inicial de escala e atmosfera.</span><span id="sceneStatus">3D</span></div>
+            <div class="stage-loading" id="stageLoading"><span></span><p data-i18n="loading">Preparando seu ambiente</p></div>
+          </div>
+          <div class="preview-actions">
+            <button type="button" class="text-button" id="resetCamera" data-i18n="resetCamera">Recentrar câmera</button>
+            <button type="button" class="text-button" id="saveProject" data-i18n="save">Salvar configuração</button>
+          </div>
+        </section>
+
+        <aside class="controls-panel">
+          <div class="control-section">
+            <p class="section-kicker" data-i18n="chooseRoom">Comece pelo ambiente</p>
+            <div class="segmented" id="roomOptions">
+              <button type="button" class="segment is-active" data-room="kitchen"><span class="segment-icon">⌂</span><span data-i18n="kitchen">Cozinha</span></button>
+              <button type="button" class="segment" data-room="closet"><span class="segment-icon">▦</span><span data-i18n="closet">Closet</span></button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-title-row"><p class="section-kicker" data-i18n="chooseLayout">Escolha a configuração</p><span class="section-value" id="layoutValue">Linear</span></div>
+            <div class="layout-options" id="layoutOptions"></div>
+          </div>
+
+          <div class="control-section measure-section">
+            <div class="section-title-row"><p class="section-kicker" data-i18n="measurements">Medidas aproximadas</p><span class="section-value" data-i18n="meters">metros</span></div>
+            <div class="measure-grid">
+              <label><span data-i18n="width">Largura</span><div class="range-line"><input id="widthRange" type="range" min="2.2" max="7" step="0.1" value="4"><output id="widthOutput">4,0 m</output></div></label>
+              <label><span data-i18n="depth">Profundidade</span><div class="range-line"><input id="depthRange" type="range" min="1.8" max="4.8" step="0.1" value="2.6"><output id="depthOutput">2,6 m</output></div></label>
+              <label><span data-i18n="height">Altura</span><div class="range-line"><input id="heightRange" type="range" min="2.3" max="3.2" step="0.1" value="2.7"><output id="heightOutput">2,7 m</output></div></label>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-title-row"><p class="section-kicker" data-i18n="finish">Acabamento do MDF</p><span class="section-value" id="materialValue">Carvalho mel</span></div>
+            <div class="material-grid" id="materialOptions"></div>
+          </div>
+
+          <div class="control-section">
+            <p class="section-kicker" data-i18n="details">Detalhes que fazem diferença</p>
+            <div class="extra-list" id="extraOptions"></div>
+          </div>
+
+          <div class="estimate-card">
+            <div><p class="section-kicker" data-i18n="estimate">Direção do projeto</p><strong id="estimateValue">Em definição</strong><span data-i18n="estimateNote">O investimento será confirmado a partir do escopo real.</span></div>
+            <span class="estimate-mark">L</span>
+          </div>
+          <a class="primary-button" id="continueBudget" href="criarorçamento.html" data-i18n="continue">Continuar para o orçamento completo <span>↗</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="config-bottom">
+      <div class="config-shell bottom-grid">
+        <div><p class="eyebrow" data-i18n="nextTitle">O próximo passo</p><h2 data-i18n="nextHeading">Uma imagem para começar.<br><em>Um projeto para chamar de seu.</em></h2></div>
+        <div><p data-i18n="nextCopy">Esta visualização ajuda a descobrir proporções, materiais e prioridades. Depois, nossa equipe transforma essa direção em um projeto preciso para o seu espaço.</p><a class="outline-button" href="criarorçamento.html" data-i18n="completeFlow">Levar esta ideia ao atendimento <span>↗</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="importmap">
+    {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+  </script>
+  <script type="module" src="../js/configurador3d.js"></script>
+</body>
+</html>

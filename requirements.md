@@ -19,6 +19,7 @@ Atualizar o site estático existente para que clientes possam explorar ideias de
 11. Apresentar com clareza duas portas de entrada comerciais: soluções essenciais mais acessíveis e composições autorais de maior investimento, sem inventar preços ou atribuir valores a imagens de inspiração.
 12. Preservar no configurador, no resumo e na mensagem do WhatsApp o ponto de partida Essencial/Autoral escolhido na homepage; a escolha é orientativa e não calcula nem garante o preço final.
 13. Facilitar a exploração dos seis ambientes com atalhos de navegação e rolagem normal, sem bloquear o movimento da pessoa.
+14. Oferecer uma experiência 3D progressiva para cozinha e closet, com troca de ambiente, configuração, medidas aproximadas, acabamentos MDF, módulos/detalhes e visualização ao vivo no navegador. O MVP deve mostrar direção e complexidade do escopo, não prometer preço automático.
 
 ## Requisitos visuais e de acessibilidade
 
@@ -35,11 +36,12 @@ Atualizar o site estático existente para que clientes possam explorar ideias de
 
 ## Aceitação
 
-- As oito páginas abrem sem erro de console ou recurso local em falta.
+- As páginas principais abrem sem erro de console ou recurso local em falta.
 - Todas as variantes de estilo de cozinha carregam imagens.
 - Os seis links de ambiente abrem o configurador com as escolhas preservadas.
 - O menu mobile não ocupa uma coluna alta e fecha após a navegação.
 - O resumo não contém estimativa monetária sem base validada e declara que não é guardado pelo site.
+- O configurador 3D de cozinha e closet abre em rota própria, permite trocar ambiente, layout, medidas, acabamento e detalhes, e identifica a direção do escopo sem inventar preço.
 - O link wa.me usa `5561998605511` e transporta as escolhas para uma mensagem preenchida.
 - A navegação principal funciona com teclado e com movimento reduzido.
 - Sem overflow horizontal nos três tamanhos definidos.
