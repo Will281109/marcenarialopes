@@ -2,7 +2,7 @@
 
 ## Arquitectura
 
-Site multipágina estático, sem framework ou backend. Páginas HTML em `index.html` e `paginas/`, estilos partilhados em `css/styles.css` e comportamento progressivamente melhorado em JavaScript vanilla dentro de `js/`. Os ficheiros de imagem continuam locais em `img/`. O WhatsApp é a única saída externa de contacto do configurador; o site não recolhe nem armazena contactos.
+Site multipágina estático, sem framework ou backend próprio. Páginas HTML em `index.html` e `paginas/`, estilos partilhados em `css/styles.css` e comportamento progressivamente melhorado em JavaScript vanilla dentro de `js/`. O configurador 3D do MVP vive em `paginas/configurador3d.html`, `css/configurador3d.css` e `js/configurador3d.js`, usando Three.js via import map CDN para montar módulos paramétricos leves no navegador; não depende de modelos 3D proprietários nem de servidor próprio. Os ficheiros de imagem continuam locais em `img/`. A finalização do orçamento envia o resumo ao endpoint externo FormSubmit para `lopex.willian@gmail.com`, sem persistência local; o WhatsApp permanece como alternativa imediata.
 
 O servidor de desenvolvimento serve os ficheiros estáticos em `0.0.0.0:3000`. Os caminhos das páginas são publicados em `public/manus-routes.json`.
 
@@ -14,6 +14,7 @@ O servidor de desenvolvimento serve os ficheiros estáticos em `0.0.0.0:3000`. O
 - **Layout:** homepage em narrativa de rolagem livre, com CTA por prioridade, atalhos por ambiente e portfólio alternado para criar cadência. Páginas internas com imagem e informação em dois painéis no desktop e disposição vertical em ecrãs estreitos.
 - **Elementos de assinatura:** títulos editoriais de serifa; etiquetas pequenas em caixa alta; fotografia ampla; swatches; cartões Essencial/Autoral com o ponto de partida preservado no briefing.
 - **Interacção:** controlos manuais e previsíveis. Sem scroll-jacking, autoplay ininterrupto ou informação dependente apenas de hover.
+- **Configurador 3D:** composição procedural de módulos, câmera orbitável, materiais MDF por swatch, medidas aproximadas, quantidade paramétrica de módulos e detalhes selecionáveis. Na cozinha, a quantidade controla a sequência de armários; no closet, controla os vãos de organização. A visualização é uma referência espacial; o investimento só é confirmado após análise do escopo.
 - **Movimento:** entradas subtis nas secções, respeitando `prefers-reduced-motion`. Scroll normal continua livre.
 - **Tipografia:** Cormorant Garamond para títulos e marca; Inter para navegação, campos e texto corrente.
 - **Posicionamento:** marcenaria sob medida para diferentes níveis de investimento — do funcional e mais acessível ao autoral e de maior investimento — sem tabelas ou promessas de preço antes de avaliar o escopo.
