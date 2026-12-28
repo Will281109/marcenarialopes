@@ -2,7 +2,7 @@
 
 ## Arquitectura
 
-Site multipágina estático, sem framework ou backend. Páginas HTML em `index.html` e `paginas/`, estilos partilhados em `css/styles.css` e comportamento progressivamente melhorado em JavaScript vanilla dentro de `js/`. O configurador 3D do MVP vive em `paginas/configurador3d.html`, `css/configurador3d.css` e `js/configurador3d.js`, usando Three.js via import map CDN para montar módulos paramétricos leves no navegador; não depende de modelos 3D proprietários nem de servidor. Os ficheiros de imagem continuam locais em `img/`. O WhatsApp é a única saída externa de contacto do configurador; o site não recolhe nem armazena contactos.
+Site multipágina estático, sem framework ou backend próprio. Páginas HTML em `index.html` e `paginas/`, estilos partilhados em `css/styles.css` e comportamento progressivamente melhorado em JavaScript vanilla dentro de `js/`. O configurador 3D do MVP vive em `paginas/configurador3d.html`, `css/configurador3d.css` e `js/configurador3d.js`, usando Three.js via import map CDN para montar módulos paramétricos leves no navegador; não depende de modelos 3D proprietários nem de servidor próprio. Os ficheiros de imagem continuam locais em `img/`. A finalização do orçamento envia o resumo ao endpoint externo FormSubmit para `lopex.willian@gmail.com`, sem persistência local; o WhatsApp permanece como alternativa imediata.
 
 O servidor de desenvolvimento serve os ficheiros estáticos em `0.0.0.0:3000`. Os caminhos das páginas são publicados em `public/manus-routes.json`.
 
