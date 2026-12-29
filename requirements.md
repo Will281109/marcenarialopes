@@ -10,8 +10,9 @@ Atualizar o site estático existente para que clientes possam explorar ideias de
 2. Usar navegação mobile compacta, acessível por teclado e com estado anunciado.
 3. Permitir que carrosséis sejam controlados manualmente, pausados, navegados por teclado e utilizados sem animações quando o sistema prefere movimento reduzido.
 4. Permitir que a escolha do ambiente, estilo e tom nas páginas de inspiração seja preservada ao abrir o configurador.
-5. Configurador em quatro passos com pelo menos um ambiente, dados de contacto e resumo técnico actualizados. Os passos e campos devem expor nomes, estado e validação acessíveis.
-6. Não apresentar faixa monetária calculada com premissas genéricas. Explicar que o investimento será avaliado a partir do escopo.
+5. Configurador em quatro passos com um ou mais ambientes, dados de contacto e resumo técnico actualizados. Os passos e campos devem expor nomes, estado e validação acessíveis.
+6. O cliente pode informar opcionalmente um limite ou referência de investimento para orientar a conversa; o site não calcula, valida ou promete preço a partir desse dado.
+7. Não apresentar faixa monetária calculada com premissas genéricas. Explicar que o investimento será avaliado a partir do escopo.
 7. Ao finalizar o formulário, enviar automaticamente o resumo para `lopex.willian@gmail.com` por endpoint externo de formulário, sem guardar os dados no site. Exibir confirmação de envio e oferecer WhatsApp como conversa imediata alternativa.
 8. O WhatsApp abre para o número fornecido pelo proprietário: +55 61 99860-5511, em formato wa.me `5561998605511`. A mensagem é pré-preenchida com os dados necessários ao contacto.
 9. Manter formulário e site funcionais sem servidor de aplicação próprio; o envio de e-mail pode utilizar um serviço externo gratuito ou previamente autorizado.
