@@ -20,6 +20,7 @@ Atualizar o site estático existente para que clientes possam explorar ideias de
 12. Preservar no configurador, no resumo e na mensagem do WhatsApp o ponto de partida Essencial/Autoral escolhido na homepage; a escolha é orientativa e não calcula nem garante o preço final.
 13. Facilitar a exploração dos seis ambientes com atalhos de navegação e rolagem normal, sem bloquear o movimento da pessoa.
 14. Oferecer uma experiência 3D progressiva para cozinha e closet, com troca de ambiente, configuração, medidas aproximadas, quantidade paramétrica de módulos, acabamentos MDF, módulos/detalhes e visualização ao vivo no navegador. O MVP deve mostrar direção e complexidade do escopo, não prometer preço automático.
+15. Usar o vídeo fornecido pelo proprietário como mídia principal da abertura da homepage, com reprodução silenciosa em loop, fallback visual e respeito à preferência por movimento reduzido.
 
 ## Requisitos visuais e de acessibilidade
 
@@ -46,3 +47,4 @@ Atualizar o site estático existente para que clientes possam explorar ideias de
 - A finalização tenta enviar automaticamente todas as informações para `lopex.willian@gmail.com`, informa o resultado ao cliente e oferece uma alternativa clara pelo WhatsApp.
 - A navegação principal funciona com teclado e com movimento reduzido.
 - Sem overflow horizontal nos três tamanhos definidos.
+- O vídeo principal carrega pela rota pública, preserva a leitura do conteúdo sobreposto e pode ser substituído pelo fallback quando o movimento reduzido estiver ativo.
