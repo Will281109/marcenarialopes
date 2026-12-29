@@ -1,1 +1,44 @@
-{"routes":[{"path":"/","title":"Marcenaria Lopes — ambientes únicos"},{"path":"/paginas/configurador3d.html","title":"Configurador 3D — Marcenaria Lopes"},{"path":"/paginas/criarorçamento.html","title":"Monte seu orçamento"},{"path":"/paginas/cozinha.html","title":"Cozinha — Marcenaria Lopes"},{"path":"/paginas/quarto.html","title":"Quarto — Marcenaria Lopes"},{"path":"/paginas/sala.html","title":"Sala — Marcenaria Lopes"},{"path":"/paginas/closet.html","title":"Closet — Marcenaria Lopes"},{"path":"/paginas/banheiro.html","title":"Banheiro — Marcenaria Lopes"},{"path":"/paginas/home-office.html","title":"Home office — Marcenaria Lopes"}]}
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Marcenaria Lopes — ambientes únicos"
+    },
+    {
+      "path": "/paginas/configurador3d.html",
+      "title": "Configurador 3D — Marcenaria Lopes"
+    },
+    {
+      "path": "/paginas/criarorçamento.html",
+      "title": "Monte seu orçamento"
+    },
+    {
+      "path": "/paginas/cozinha.html",
+      "title": "Cozinha — Marcenaria Lopes"
+    },
+    {
+      "path": "/paginas/quarto.html",
+      "title": "Quarto — Marcenaria Lopes"
+    },
+    {
+      "path": "/paginas/sala.html",
+      "title": "Sala — Marcenaria Lopes"
+    },
+    {
+      "path": "/paginas/closet.html",
+      "title": "Closet — Marcenaria Lopes"
+    },
+    {
+      "path": "/paginas/banheiro.html",
+      "title": "Banheiro — Marcenaria Lopes"
+    },
+    {
+      "path": "/paginas/home-office.html",
+      "title": "Home office — Marcenaria Lopes"
+    },
+    {
+      "path": "/paginas/lavanderia.html",
+      "title": "Lavanderia — Marcenaria Lopes"
+    }
+  ]
+}

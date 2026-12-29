@@ -49,3 +49,9 @@ Atualizar o site estático existente para que clientes possam explorar ideias de
 - A navegação principal funciona com teclado e com movimento reduzido.
 - Sem overflow horizontal nos três tamanhos definidos.
 - O vídeo principal carrega pela rota pública, preserva a leitura do conteúdo sobreposto e pode ser substituído pelo fallback quando o movimento reduzido estiver ativo.
+
+## Requisitos adicionados — Lavanderia
+
+A nova página dedicada em `/paginas/lavanderia.html` segue o layout compartilhado das páginas de ambientes, mantém espanhol do Paraguai como idioma inicial e oferece português. Ela apresenta três soluções: Minimalista Compacta para apartamentos; Escandinava/Acolhedora com madeira, nichos e bancada de apoio; e Industrial/Alta Durabilidade para rotina pesada, tanque, gavetões e varal retrátil.
+
+Cada solução oferece cinco tons selecionáveis, usando exatamente as quinze imagens de lavanderia fornecidas no repositório e exibindo o nome correspondente ao arquivo. A homepage inclui o filtro `Lavanderia` e o cartão da lavanderia imediatamente depois de Home office, com acesso direto à nova página.

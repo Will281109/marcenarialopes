@@ -23,3 +23,9 @@ O formulário de orçamento aceita vários ambientes no mesmo pedido, mantém a 
 ## Limites do conteúdo
 
 Não inventar morada, clientes, testemunhos, fotografias de obras concluídas, prazos, preços, garantias ou capacidade de produção. Identificar o portfólio como inspiração quando não houver proveniência confirmada. O contacto comercial confirmado pelo proprietário é +55 61 99860-5511.
+
+## Extensão de ambientes — Lavanderia
+
+A página `paginas/lavanderia.html` reutiliza o shell de ambiente (`room-page`, `room-hero`, `room-intro`, `room-explorer`, `room-note` e `room-cta`) e o motor compartilhado de `js/rooms.js`. O cadastro independente `data.lavanderia` mantém os textos em português e espanhol do Paraguai, três estilos e cinco tons explícitos por estilo. A condição de preservação de `style.tones` impede que a geração automática de tons baseada em nomes numerados substitua as imagens reais fornecidas.
+
+Os quinze assets ficam em `img/`: cinco prefixados por `lavanderiaminimalista`, cinco por `lavanderiaEscandinava` e cinco por `lavanderiaindustrial`. A homepage mantém filtro e cartão de lavanderia após Home office em `index.html`; as rotas são declaradas em `manus-routes.json` e `public/manus-routes.json`.
