@@ -12,21 +12,6 @@
     const category = filter.dataset.filter;
     $$('.project-card').forEach((card) => card.classList.toggle('is-hidden', category !== 'todos' && card.dataset.category !== category));
   }));
-  $$('.auto-gallery').forEach((gallery) => {
-    let images = [];
-    try { images = JSON.parse(gallery.dataset.images || '[]'); } catch { images = []; }
-    const image = $('img', gallery);
-    if (!image || images.length < 2) return;
-    let index = 0;
-    const show = (next) => {
-      index = (next + images.length) % images.length;
-      image.style.opacity = '0.2';
-      window.setTimeout(() => { image.src = images[index]; image.style.opacity = '1'; }, 130);
-    };
-    $('.prev', gallery)?.addEventListener('click', (event) => { event.stopPropagation(); show(index - 1); });
-    $('.next', gallery)?.addEventListener('click', (event) => { event.stopPropagation(); show(index + 1); });
-    window.setInterval(() => show(index + 1), 5200);
-  });
   $$('.material-option').forEach((option) => option.addEventListener('click', () => {
     $$('.material-option').forEach((item) => item.classList.remove('active'));
     option.classList.add('active');

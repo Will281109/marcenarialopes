@@ -1,0 +1,46 @@
+/* Estilos que tinham sumido */
+.hero-scroll{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fff;display:inline-flex;gap:13px;align-items:center;border-bottom:1px solid #ffffff99;padding-bottom:7px}
+.hero-scroll span{font-size:17px}
+.statement{background:var(--dark);color:#f2eee5;padding:88px 0}
+.statement-inner{text-align:center}
+.statement p{font:500 clamp(38px,4.7vw,65px)/.9 var(--serif);letter-spacing:-.04em;margin:0 0 36px}
+.statement em{color:#cdb895;font-weight:400}
+.statement small{display:block;color:#aaa99e;font-size:9px;text-transform:uppercase;letter-spacing:.18em;margin-top:18px}
+.dark-break h2{color:#f4f0e6}
+.comparison-handle:after{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:45px;height:45px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);font-size:18px}
+.timeline-list article{position:relative;padding:30px 22px 0 0}
+.timeline-list article+article{border-left:1px solid var(--line);padding-left:22px}
+.timeline-dot{display:block;width:9px;height:9px;background:var(--gold);border-radius:50%;margin-bottom:35px}
+.starting-points{background:var(--paper);padding:125px 0}
+.start-card{background:#e8e4d9;display:grid;grid-template-columns:1fr 1fr;min-height:290px}
+.start-card>div:last-child{padding:28px 25px;display:flex;flex-direction:column;align-items:flex-start}
+.start-card small{color:var(--gold);font-size:9px;text-transform:uppercase;letter-spacing:.13em}
+.start-card h3{font-size:31px;margin:20px 0 12px}
+.start-card p{color:var(--muted);font-size:12px;margin:0 0 auto}
+.start-card span{font-size:9px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:5px;margin-top:22px}
+.footer-inner>div{display:flex;flex-direction:column;gap:8px;font-size:11px}
+.footer-inner>div a:first-child{color:#c3b89e}
+.footer-inner>div a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:850px){.timeline-list article:nth-child(4){border-left:0;padding-left:0}.footer-inner>div{grid-column:span 2}}
+@media(max-width:600px){.hero h1{font-size:65px}.hero-caption span:last-child{display:none}.statement{padding:67px 20px}.statement p{font-size:39px}.starting-points{padding:80px 0}.section-head h2{font-size:58px}.timeline-list article,.timeline-list article+article{border-left:0;padding-left:0;border-bottom:1px solid var(--line);padding-bottom:25px}.timeline-list article:last-child{border-bottom:0}.timeline-dot{margin-bottom:15px}.start-card{display:block}.start-card>div:last-child{min-height:225px}.footer-inner>div{margin-top:30px}}
+
+/* Rodapé */
+.footer-inner>div{flex-wrap:wrap;gap:12px}
+
+/* Ambientes começam abaixo do cabeçalho */
+.showcase-sticky{top:var(--header-h,76px);height:calc(100vh - var(--header-h,76px));height:calc(100svh - var(--header-h,76px))}
+
+/* Celular */
+@media(max-width:600px){
+ .container.header-inner{width:94vw;gap:8px}
+ .brand{font-size:17px;gap:8px;white-space:nowrap}
+ .header-inner .brand-mark,.header-inner .nav-toggle{display:none}
+ .site-header .nav{display:flex;position:static;padding:0;background:none;border:0;gap:8px;align-items:center}
+ .nav-cta{font-size:10px;letter-spacing:.03em;padding:12px 10px;white-space:nowrap}
+ .nav-cta span{display:none}
+ .nav .language-switcher{margin:0;min-width:38px;min-height:38px}
+ .showcase-content{bottom:32px}
+ .showcase-overlay{background:linear-gradient(0deg,#10100de6 0%,#10100d99 40%,#10100d26 75%)}
+}
+@media(max-width:360px){.brand{font-size:15px}.nav-cta{font-size:9px}}
+@media(max-width:600px){.section-head h2{font-size:44px}.footer-inner{display:block}.footer p{margin:24px 0}.footer-inner>div{margin-top:12px}.timeline-list article,.timeline-list article+article{border-top:0;border-left:0;padding-left:0}}
